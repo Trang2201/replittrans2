@@ -1,0 +1,247 @@
+Rebuild Vehicle Detail Module with Edit Button, Calendar, and Correct UI Behavior
+
+IMPORTANT:
+- Do NOT explain
+- Rewrite the module cleanly if needed
+- Follow EXACT UI and behavior
+- Sidebar MUST always be visible
+- Use page navigation (NOT modal)
+
+=====================================
+1. VEHICLE LIST (DANH SÁCH XE)
+=====================================
+
+- Each row is clickable
+- Hover:
+  - border yellow
+  - background stays white
+  - cursor pointer
+
+-------------------------------------
+
+On click:
+
+→ navigate to:
+/admin/vehicles/:id
+
+=====================================
+2. VEHICLE DETAIL PAGE (TRANG CHI TIẾT XE)
+=====================================
+
+FULL PAGE (not modal)
+
+-------------------------------------
+
+TOP LEFT:
+- "← Quay lại danh sách"
+→ navigate to /admin/xe
+
+TOP RIGHT:
+- Button "Sửa"
+- Button "Xóa"
+
+-------------------------------------
+
+TITLE:
+- Tên xe + biển số
+- Badge trạng thái (computed)
+
+-------------------------------------
+
+TABS:
+
+- Thông tin xe
+- Lịch
+- Phụ kiện
+
+=====================================
+3. TAB: THÔNG TIN XE
+=====================================
+
+Display ALL fields from XE table:
+
+- biển số
+- tên xe
+- hãng
+- màu
+- năm sản xuất
+- loại
+- giá/ngày
+- mô tả
+- trạng thái
+
+-------------------------------------
+
+IMPORTANT:
+
+- "Sửa" button MUST be visible (top right)
+
+-------------------------------------
+
+ON CLICK "Sửa":
+
+→ switch to EDIT MODE
+
+=====================================
+4. EDIT MODE (CHỈNH SỬA XE)
+=====================================
+
+Replace text with input fields:
+
+- input biển số
+- input tên xe
+- dropdown hãng
+- input màu
+- input năm
+- input giá
+- textarea mô tả
+
+-------------------------------------
+
+Buttons:
+
+- "Lưu"
+- "Hủy"
+
+-------------------------------------
+
+ON SAVE:
+
+→ call API update vehicle
+→ reload vehicle data
+→ exit edit mode
+
+=====================================
+5. TAB: LỊCH (CALENDAR - CRITICAL FIX)
+=====================================
+
+MUST display booking ranges correctly
+
+-------------------------------------
+
+DATA SOURCE:
+
+GET /api/xe/:id/calendar
+
+Return:
+
+- bookings (DON_THUE)
+- contracts (HOP_DONG)
+- maintenance (BAO_TRI)
+
+-------------------------------------
+
+Each booking:
+
+- ngay_thue
+- ngay_tra
+- trang_thai
+- ten_khach
+- ma_don
+
+-------------------------------------
+
+RENDER:
+
+For each day:
+
+- find ALL bookings where:
+  date >= ngay_thue AND date <= ngay_tra
+
+-------------------------------------
+
+DISPLAY:
+
+- render event blocks inside each day
+
+-------------------------------------
+
+COLOR:
+
+- chờ nhận xe → yellow
+- đang thuê → blue
+- bảo trì → gray
+
+-------------------------------------
+
+IMPORTANT:
+
+Highlight FULL RANGE (not only 1 day)
+
+-------------------------------------
+
+MULTIPLE EVENTS:
+
+- allow multiple bookings per day
+
+-------------------------------------
+
+CLICK DAY:
+
+→ show popup
+
+Popup content:
+
+- mã đơn (DH00001)
+- tên khách
+- ngày thuê → ngày trả
+
+=====================================
+6. TAB: PHỤ KIỆN
+=====================================
+
+List accessories of vehicle
+
+-------------------------------------
+
+Each row:
+
+- hover → yellow border
+- clickable
+
+-------------------------------------
+
+ON CLICK:
+
+→ open popup
+
+Display:
+
+- tên phụ kiện
+- giá
+- trạng thái
+- mô tả
+
+=====================================
+7. SIDEBAR (GLOBAL)
+=====================================
+
+- ALWAYS visible
+- Wrap page in Layout component
+
+=====================================
+8. BACK BUTTON
+=====================================
+
+"← Quay lại danh sách"
+
+→ ALWAYS go to:
+/admin/xe
+
+(NOT history.back)
+
+=====================================
+9. UI CONSISTENCY
+=====================================
+
+- clickable → pointer
+- hover → yellow border only
+- no background change
+
+=====================================
+FINAL:
+- Edit button visible and working
+- Calendar shows booking ranges correctly
+- Popup shows booking info
+- UI consistent
+- Sidebar always visible

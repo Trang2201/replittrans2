@@ -1,0 +1,185 @@
+Implement Contract Signing and Deposit Flow for Rental System
+
+IMPORTANT:
+- Do NOT explain
+- Write actual working code
+- Follow exact flow
+- Fix existing logic if incorrect
+
+=====================================
+1. AUTO CREATE CONTRACT
+=====================================
+
+When staff APPROVES rental order:
+
+- Automatically create contract (HOP_DONG)
+- Copy data from DON_THUE:
+  + id_khach
+  + id_xe
+  + ngay_thue
+  + ngay_tra
+  + tong_tien_du_kien
+  + tien_coc
+
+- Set contract status:
+  "chua_ky"
+
+=====================================
+2. SHOW BUTTON "KÝ HỢP ĐỒNG"
+=====================================
+
+In Customer Order Detail page:
+
+IF:
+- order status = da_xac_nhan
+- contract status = chua_ky
+
+THEN:
+→ show button: "Ký hợp đồng"
+
+-------------------------------------
+
+IF contract already signed:
+→ hide button
+
+=====================================
+3. CONTRACT SIGN POPUP
+=====================================
+
+When click "Ký hợp đồng":
+
+→ open modal popup
+
+Display:
+
+- Nội dung hợp đồng (configurable text)
+- Thông tin:
+  + tên khách
+  + xe
+  + ngày thuê / trả
+  + tổng tiền
+
+-------------------------------------
+
+BOTTOM BUTTONS:
+
+- Hủy
+- Xác nhận
+
+=====================================
+4. SIGN ACTION
+=====================================
+
+When user clicks "Xác nhận":
+
+- Update contract status:
+  → "da_ky"
+
+- Show notification:
+  "Ký hợp đồng thành công"
+
+-------------------------------------
+
+UI UPDATE:
+
+- Hide button "Ký hợp đồng"
+- Show button "Đặt cọc"
+
+=====================================
+5. SHOW BUTTON "ĐẶT CỌC"
+=====================================
+
+IF:
+- contract status = da_ky
+
+THEN:
+→ show button: "Đặt cọc"
+
+=====================================
+6. DEPOSIT POPUP
+=====================================
+
+When click "Đặt cọc":
+
+→ open modal
+
+Display:
+
+- số tiền cọc
+- chọn phương thức:
+
+  ( ) Online
+  ( ) Thanh toán trực tiếp
+
+-------------------------------------
+
+BUTTON:
+- Xác nhận
+
+=====================================
+7. ONLINE PAYMENT
+=====================================
+
+If user selects ONLINE:
+
+- On confirm:
+
+→ show bank transfer info:
+
+- tên tài khoản
+- số tài khoản
+- ngân hàng
+
+-------------------------------------
+
+- Save payment method = online
+
+- (optional) create invoice deposit
+
+=====================================
+8. OFFLINE PAYMENT
+=====================================
+
+If user selects OFFLINE:
+
+- On confirm:
+
+→ Save method = offline
+
+→ Hide "Đặt cọc" button
+
+-------------------------------------
+
+(no need to show bank info)
+
+=====================================
+9. UI STATE CONTROL
+=====================================
+
+State transitions:
+
+- chua_ky → show "Ký hợp đồng"
+- da_ky → show "Đặt cọc"
+- da_dat_coc → hide both buttons
+
+=====================================
+10. ENUM CONTRACT STATUS
+=====================================
+
+Use values:
+
+- chua_ky
+- da_ky
+- da_hoan_thanh
+
+=====================================
+11. DATA CONSISTENCY
+=====================================
+
+- Ensure contract is created BEFORE signing
+- Do not allow signing if contract missing
+- Do not allow deposit before signing
+
+=====================================
+FINAL GOAL:
+Full contract signing + deposit flow working correctly

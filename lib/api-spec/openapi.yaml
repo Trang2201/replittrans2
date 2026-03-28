@@ -1,0 +1,2085 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: Motorbike Rental System API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: auth
+    description: Authentication
+  - name: xe
+    description: Motorbike management
+  - name: donthue
+    description: Rental orders
+  - name: hopdong
+    description: Contracts
+  - name: hoadon
+    description: Invoices
+  - name: ticket
+    description: Support tickets
+  - name: baotri
+    description: Maintenance
+  - name: khuyenmai
+    description: Promotions
+  - name: danhgia
+    description: Reviews
+  - name: giohang
+    description: Shopping cart
+  - name: khachhang
+    description: Customer management
+  - name: nhanvien
+    description: Staff management
+
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /auth/register:
+    post:
+      operationId: register
+      tags: [auth]
+      summary: Register new account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+      responses:
+        "201":
+          description: Registered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current user profile
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+
+  /auth/otp/send:
+    post:
+      operationId: sendOtp
+      tags: [auth]
+      summary: Send OTP
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SendOtpRequest"
+      responses:
+        "200":
+          description: OTP sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /auth/otp/verify:
+    post:
+      operationId: verifyOtp
+      tags: [auth]
+      summary: Verify OTP
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VerifyOtpRequest"
+      responses:
+        "200":
+          description: OTP verified
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /xe:
+    get:
+      operationId: listXe
+      tags: [xe]
+      summary: List motorbikes with filtering
+      parameters:
+        - in: query
+          name: phan_khuc
+          schema:
+            type: string
+        - in: query
+          name: trang_thai
+          schema:
+            type: string
+        - in: query
+          name: gia_thue_min
+          schema:
+            type: number
+        - in: query
+          name: gia_thue_max
+          schema:
+            type: number
+        - in: query
+          name: hang_xe
+          schema:
+            type: string
+        - in: query
+          name: ngay_bat_dau
+          schema:
+            type: string
+        - in: query
+          name: ngay_ket_thuc
+          schema:
+            type: string
+        - in: query
+          name: search
+          schema:
+            type: string
+        - in: query
+          name: page
+          schema:
+            type: number
+        - in: query
+          name: limit
+          schema:
+            type: number
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/XeListResponse"
+
+    post:
+      operationId: createXe
+      tags: [xe]
+      summary: Create motorbike (staff only)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateXeRequest"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Xe"
+
+  /xe/{id}:
+    get:
+      operationId: getXe
+      tags: [xe]
+      summary: Get motorbike detail
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/XeDetail"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+    put:
+      operationId: updateXe
+      tags: [xe]
+      summary: Update motorbike (staff only)
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateXeRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Xe"
+
+    delete:
+      operationId: deleteXe
+      tags: [xe]
+      summary: Delete motorbike (staff only)
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /donthue:
+    get:
+      operationId: listDonThue
+      tags: [donthue]
+      summary: List rental orders
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: trang_thai
+          schema:
+            type: string
+        - in: query
+          name: page
+          schema:
+            type: number
+        - in: query
+          name: limit
+          schema:
+            type: number
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DonThueListResponse"
+
+    post:
+      operationId: createDonThue
+      tags: [donthue]
+      summary: Create rental order
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateDonThueRequest"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DonThue"
+
+  /donthue/{id}:
+    get:
+      operationId: getDonThue
+      tags: [donthue]
+      summary: Get rental order detail
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DonThueDetail"
+
+  /donthue/{id}/trang-thai:
+    put:
+      operationId: updateDonThueTrangThai
+      tags: [donthue]
+      summary: Update rental order status (staff)
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateTrangThaiRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DonThue"
+
+  /donthue/{id}/huy:
+    post:
+      operationId: huyDonThue
+      tags: [donthue]
+      summary: Cancel rental order
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /hopdong/{id}:
+    get:
+      operationId: getHopDong
+      tags: [hopdong]
+      summary: Get contract detail
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HopDong"
+
+  /hopdong/{id}/ky:
+    post:
+      operationId: kyHopDong
+      tags: [hopdong]
+      summary: Sign contract with OTP
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/KyHopDongRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HopDong"
+
+  /hoadon:
+    get:
+      operationId: listHoaDon
+      tags: [hoadon]
+      summary: List invoices
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: trang_thai
+          schema:
+            type: string
+        - in: query
+          name: page
+          schema:
+            type: number
+        - in: query
+          name: limit
+          schema:
+            type: number
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HoaDonListResponse"
+
+  /hoadon/{id}:
+    get:
+      operationId: getHoaDon
+      tags: [hoadon]
+      summary: Get invoice detail
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HoaDon"
+
+  /hoadon/{id}/thanh-toan:
+    post:
+      operationId: thanhToanHoaDon
+      tags: [hoadon]
+      summary: Pay invoice
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ThanhToanRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HoaDon"
+
+  /ticket:
+    get:
+      operationId: listTicket
+      tags: [ticket]
+      summary: List support tickets
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: trang_thai
+          schema:
+            type: string
+        - in: query
+          name: page
+          schema:
+            type: number
+        - in: query
+          name: limit
+          schema:
+            type: number
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TicketListResponse"
+
+    post:
+      operationId: createTicket
+      tags: [ticket]
+      summary: Create support ticket
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTicketRequest"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ticket"
+
+  /ticket/{id}:
+    get:
+      operationId: getTicket
+      tags: [ticket]
+      summary: Get ticket detail
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TicketDetail"
+
+    put:
+      operationId: updateTicket
+      tags: [ticket]
+      summary: Update ticket status (staff)
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateTrangThaiRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ticket"
+
+  /ticket/{id}/reply:
+    post:
+      operationId: replyTicket
+      tags: [ticket]
+      summary: Reply to ticket
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReplyTicketRequest"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PhanHoiTicket"
+
+  /baotri:
+    get:
+      operationId: listBaoTri
+      tags: [baotri]
+      summary: List maintenance records
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaoTriListResponse"
+
+    post:
+      operationId: createBaoTri
+      tags: [baotri]
+      summary: Create maintenance record
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateBaoTriRequest"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaoTri"
+
+  /baotri/{id}:
+    put:
+      operationId: updateBaoTri
+      tags: [baotri]
+      summary: Update maintenance
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateBaoTriRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BaoTri"
+
+  /khuyenmai:
+    get:
+      operationId: listKhuyenMai
+      tags: [khuyenmai]
+      summary: List promotions
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KhuyenMaiListResponse"
+
+    post:
+      operationId: createKhuyenMai
+      tags: [khuyenmai]
+      summary: Create promotion (staff only)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateKhuyenMaiRequest"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KhuyenMai"
+
+  /khuyenmai/apply:
+    post:
+      operationId: applyKhuyenMai
+      tags: [khuyenmai]
+      summary: Apply promotion code
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApplyKhuyenMaiRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApplyKhuyenMaiResponse"
+
+  /danhgia:
+    get:
+      operationId: listDanhGia
+      tags: [danhgia]
+      summary: List reviews
+      parameters:
+        - in: query
+          name: id_xe
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DanhGiaListResponse"
+
+    post:
+      operationId: createDanhGia
+      tags: [danhgia]
+      summary: Create review
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateDanhGiaRequest"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DanhGia"
+
+  /giohang:
+    get:
+      operationId: getGioHang
+      tags: [giohang]
+      summary: Get cart
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GioHang"
+
+  /giohang/them:
+    post:
+      operationId: themGioHang
+      tags: [giohang]
+      summary: Add to cart
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ThemGioHangRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GioHang"
+
+  /giohang/xoa/{id_ctgiohang}:
+    delete:
+      operationId: xoaGioHang
+      tags: [giohang]
+      summary: Remove from cart
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id_ctgiohang
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /upload/giayta:
+    post:
+      operationId: uploadGiayTo
+      tags: [auth]
+      summary: Upload documents
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                loai_giay:
+                  type: string
+                file:
+                  type: string
+                  format: binary
+                id_donthue:
+                  type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GiayTo"
+
+  /khachhang:
+    get:
+      operationId: listKhachHang
+      tags: [khachhang]
+      summary: List customers (staff only)
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: search
+          schema:
+            type: string
+        - in: query
+          name: page
+          schema:
+            type: number
+        - in: query
+          name: limit
+          schema:
+            type: number
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KhachHangListResponse"
+
+  /khachhang/{id}:
+    get:
+      operationId: getKhachHang
+      tags: [khachhang]
+      summary: Get customer detail (staff only)
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KhachHang"
+
+  /nhanvien:
+    get:
+      operationId: listNhanVien
+      tags: [nhanvien]
+      summary: List staff (admin only)
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NhanVienListResponse"
+
+  /dashboard/stats:
+    get:
+      operationId: getDashboardStats
+      tags: [nhanvien]
+      summary: Get dashboard statistics
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+      required:
+        - error
+
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+      required:
+        - message
+
+    RegisterRequest:
+      type: object
+      properties:
+        ten_dang_nhap:
+          type: string
+        mat_khau:
+          type: string
+        ho_ten:
+          type: string
+        so_dien_thoai:
+          type: string
+        email:
+          type: string
+        loai_tai_khoan:
+          type: string
+          enum: [khach_hang, nhan_vien]
+      required:
+        - ten_dang_nhap
+        - mat_khau
+        - ho_ten
+        - so_dien_thoai
+
+    LoginRequest:
+      type: object
+      properties:
+        ten_dang_nhap:
+          type: string
+        mat_khau:
+          type: string
+      required:
+        - ten_dang_nhap
+        - mat_khau
+
+    AuthResponse:
+      type: object
+      properties:
+        token:
+          type: string
+        user:
+          $ref: "#/components/schemas/UserProfile"
+      required:
+        - token
+        - user
+
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+        ten_dang_nhap:
+          type: string
+        ho_ten:
+          type: string
+        so_dien_thoai:
+          type: string
+        email:
+          type: string
+        loai_tai_khoan:
+          type: string
+        id_khach:
+          type: integer
+          nullable: true
+        id_nhanvien:
+          type: integer
+          nullable: true
+      required:
+        - id
+        - ten_dang_nhap
+        - loai_tai_khoan
+
+    SendOtpRequest:
+      type: object
+      properties:
+        so_dien_thoai:
+          type: string
+      required:
+        - so_dien_thoai
+
+    VerifyOtpRequest:
+      type: object
+      properties:
+        so_dien_thoai:
+          type: string
+        otp:
+          type: string
+        id_hopdong:
+          type: integer
+          nullable: true
+      required:
+        - so_dien_thoai
+        - otp
+
+    Xe:
+      type: object
+      properties:
+        id_xe:
+          type: integer
+        bien_so:
+          type: string
+        hang_xe:
+          type: string
+        ten_xe:
+          type: string
+        nam_san_xuat:
+          type: integer
+          nullable: true
+        mau_sac:
+          type: string
+          nullable: true
+        gia_thue_ngay:
+          type: number
+        gia_thue_gio:
+          type: number
+          nullable: true
+        trang_thai:
+          type: string
+        mo_ta:
+          type: string
+          nullable: true
+        id_phankhuc:
+          type: integer
+          nullable: true
+        hinh_anh:
+          type: array
+          items:
+            type: string
+        phan_khuc_ten:
+          type: string
+          nullable: true
+        danh_gia_avg:
+          type: number
+          nullable: true
+        so_luot_thue:
+          type: integer
+          nullable: true
+      required:
+        - id_xe
+        - bien_so
+        - hang_xe
+        - ten_xe
+        - gia_thue_ngay
+        - trang_thai
+
+    XeDetail:
+      allOf:
+        - $ref: "#/components/schemas/Xe"
+        - type: object
+          properties:
+            phu_kien:
+              type: array
+              items:
+                $ref: "#/components/schemas/PhuKien"
+            danh_gia:
+              type: array
+              items:
+                $ref: "#/components/schemas/DanhGia"
+
+    XeListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Xe"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+        total_pages:
+          type: integer
+      required:
+        - data
+        - total
+        - page
+        - limit
+        - total_pages
+
+    CreateXeRequest:
+      type: object
+      properties:
+        bien_so:
+          type: string
+        hang_xe:
+          type: string
+        ten_xe:
+          type: string
+        nam_san_xuat:
+          type: integer
+          nullable: true
+        mau_sac:
+          type: string
+          nullable: true
+        gia_thue_ngay:
+          type: number
+        gia_thue_gio:
+          type: number
+          nullable: true
+        mo_ta:
+          type: string
+          nullable: true
+        id_phankhuc:
+          type: integer
+          nullable: true
+      required:
+        - bien_so
+        - hang_xe
+        - ten_xe
+        - gia_thue_ngay
+
+    UpdateXeRequest:
+      type: object
+      properties:
+        hang_xe:
+          type: string
+        ten_xe:
+          type: string
+        mau_sac:
+          type: string
+          nullable: true
+        gia_thue_ngay:
+          type: number
+        gia_thue_gio:
+          type: number
+          nullable: true
+        trang_thai:
+          type: string
+        mo_ta:
+          type: string
+          nullable: true
+        id_phankhuc:
+          type: integer
+          nullable: true
+
+    PhuKien:
+      type: object
+      properties:
+        id_phukien:
+          type: integer
+        ten_phukien:
+          type: string
+        mo_ta:
+          type: string
+          nullable: true
+        gia_thue:
+          type: number
+          nullable: true
+      required:
+        - id_phukien
+        - ten_phukien
+
+    DonThue:
+      type: object
+      properties:
+        id_donthue:
+          type: integer
+        id_khach:
+          type: integer
+        ngay_thue:
+          type: string
+        ngay_tra_du_kien:
+          type: string
+        ngay_tra_thuc_te:
+          type: string
+          nullable: true
+        trang_thai:
+          type: string
+        tong_tien_du_kien:
+          type: number
+        tong_tien_thuc_te:
+          type: number
+          nullable: true
+        tien_coc:
+          type: number
+          nullable: true
+        ghi_chu:
+          type: string
+          nullable: true
+        id_khuyenmai:
+          type: integer
+          nullable: true
+        created_at:
+          type: string
+      required:
+        - id_donthue
+        - id_khach
+        - ngay_thue
+        - ngay_tra_du_kien
+        - trang_thai
+        - tong_tien_du_kien
+
+    DonThueDetail:
+      allOf:
+        - $ref: "#/components/schemas/DonThue"
+        - type: object
+          properties:
+            chi_tiet:
+              type: array
+              items:
+                $ref: "#/components/schemas/ChiTietDonThue"
+            hop_dong:
+              $ref: "#/components/schemas/HopDong"
+              nullable: true
+            hoa_don:
+              type: array
+              items:
+                $ref: "#/components/schemas/HoaDon"
+            khach_hang:
+              $ref: "#/components/schemas/KhachHang"
+              nullable: true
+
+    DonThueListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/DonThue"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+        total_pages:
+          type: integer
+      required:
+        - data
+        - total
+        - page
+        - limit
+        - total_pages
+
+    CreateDonThueRequest:
+      type: object
+      properties:
+        ngay_thue:
+          type: string
+        ngay_tra_du_kien:
+          type: string
+        ghi_chu:
+          type: string
+          nullable: true
+        id_khuyenmai:
+          type: integer
+          nullable: true
+        chi_tiet:
+          type: array
+          items:
+            $ref: "#/components/schemas/CreateChiTietDonThueRequest"
+        nguoi_lai:
+          type: array
+          items:
+            $ref: "#/components/schemas/CreateNguoiLaiRequest"
+      required:
+        - ngay_thue
+        - ngay_tra_du_kien
+        - chi_tiet
+
+    CreateChiTietDonThueRequest:
+      type: object
+      properties:
+        id_xe:
+          type: integer
+        id_nguoilai:
+          type: integer
+          nullable: true
+        gia_thue:
+          type: number
+      required:
+        - id_xe
+        - gia_thue
+
+    CreateNguoiLaiRequest:
+      type: object
+      properties:
+        ho_ten:
+          type: string
+        so_dien_thoai:
+          type: string
+          nullable: true
+        ngay_sinh:
+          type: string
+          nullable: true
+      required:
+        - ho_ten
+
+    ChiTietDonThue:
+      type: object
+      properties:
+        id_ctdonthue:
+          type: integer
+        id_donthue:
+          type: integer
+        id_xe:
+          type: integer
+        id_nguoilai:
+          type: integer
+          nullable: true
+        gia_thue:
+          type: number
+        xe:
+          $ref: "#/components/schemas/Xe"
+          nullable: true
+        nguoi_lai:
+          $ref: "#/components/schemas/NguoiLai"
+          nullable: true
+      required:
+        - id_ctdonthue
+        - id_donthue
+        - id_xe
+        - gia_thue
+
+    NguoiLai:
+      type: object
+      properties:
+        id_nguoilai:
+          type: integer
+        ho_ten:
+          type: string
+        so_dien_thoai:
+          type: string
+          nullable: true
+        ngay_sinh:
+          type: string
+          nullable: true
+      required:
+        - id_nguoilai
+        - ho_ten
+
+    UpdateTrangThaiRequest:
+      type: object
+      properties:
+        trang_thai:
+          type: string
+        ghi_chu:
+          type: string
+          nullable: true
+      required:
+        - trang_thai
+
+    HopDong:
+      type: object
+      properties:
+        id_hopdong:
+          type: integer
+        id_donthue:
+          type: integer
+        so_hop_dong:
+          type: string
+        ngay_tao:
+          type: string
+        ngay_ky:
+          type: string
+          nullable: true
+        han_ky:
+          type: string
+          nullable: true
+        trang_thai:
+          type: string
+        noi_dung:
+          type: string
+          nullable: true
+      required:
+        - id_hopdong
+        - id_donthue
+        - so_hop_dong
+        - ngay_tao
+        - trang_thai
+
+    KyHopDongRequest:
+      type: object
+      properties:
+        otp:
+          type: string
+      required:
+        - otp
+
+    HoaDon:
+      type: object
+      properties:
+        id_hoadon:
+          type: integer
+        id_hopdong:
+          type: integer
+        loai_hoa_don:
+          type: string
+        so_tien:
+          type: number
+        ngay_tao:
+          type: string
+        ngay_thanh_toan:
+          type: string
+          nullable: true
+        trang_thai:
+          type: string
+        ghi_chu:
+          type: string
+          nullable: true
+        phuong_thuc_thanh_toan:
+          type: string
+          nullable: true
+      required:
+        - id_hoadon
+        - id_hopdong
+        - loai_hoa_don
+        - so_tien
+        - ngay_tao
+        - trang_thai
+
+    HoaDonListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/HoaDon"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+        total_pages:
+          type: integer
+      required:
+        - data
+        - total
+        - page
+        - limit
+        - total_pages
+
+    ThanhToanRequest:
+      type: object
+      properties:
+        phuong_thuc_thanh_toan:
+          type: string
+      required:
+        - phuong_thuc_thanh_toan
+
+    Ticket:
+      type: object
+      properties:
+        id_ticket:
+          type: integer
+        id_khach:
+          type: integer
+        tieu_de:
+          type: string
+        mo_ta:
+          type: string
+        loai_ticket:
+          type: string
+          nullable: true
+        trang_thai:
+          type: string
+        created_at:
+          type: string
+        id_donthue:
+          type: integer
+          nullable: true
+      required:
+        - id_ticket
+        - id_khach
+        - tieu_de
+        - mo_ta
+        - trang_thai
+        - created_at
+
+    TicketDetail:
+      allOf:
+        - $ref: "#/components/schemas/Ticket"
+        - type: object
+          properties:
+            phan_hoi:
+              type: array
+              items:
+                $ref: "#/components/schemas/PhanHoiTicket"
+
+    TicketListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Ticket"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+        total_pages:
+          type: integer
+      required:
+        - data
+        - total
+        - page
+        - limit
+        - total_pages
+
+    CreateTicketRequest:
+      type: object
+      properties:
+        tieu_de:
+          type: string
+        mo_ta:
+          type: string
+        loai_ticket:
+          type: string
+          nullable: true
+        id_donthue:
+          type: integer
+          nullable: true
+      required:
+        - tieu_de
+        - mo_ta
+
+    PhanHoiTicket:
+      type: object
+      properties:
+        id_phanhoi:
+          type: integer
+        id_ticket:
+          type: integer
+        id_taikhoan:
+          type: integer
+        noi_dung:
+          type: string
+        created_at:
+          type: string
+        ten_nguoi_phanhoi:
+          type: string
+          nullable: true
+      required:
+        - id_phanhoi
+        - id_ticket
+        - id_taikhoan
+        - noi_dung
+        - created_at
+
+    ReplyTicketRequest:
+      type: object
+      properties:
+        noi_dung:
+          type: string
+      required:
+        - noi_dung
+
+    BaoTri:
+      type: object
+      properties:
+        id_baotri:
+          type: integer
+        id_xe:
+          type: integer
+        mo_ta:
+          type: string
+        trang_thai:
+          type: string
+        ngay_bat_dau:
+          type: string
+          nullable: true
+        ngay_ket_thuc:
+          type: string
+          nullable: true
+        chi_phi:
+          type: number
+          nullable: true
+        ten_xe:
+          type: string
+          nullable: true
+        bien_so:
+          type: string
+          nullable: true
+      required:
+        - id_baotri
+        - id_xe
+        - mo_ta
+        - trang_thai
+
+    BaoTriListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/BaoTri"
+        total:
+          type: integer
+      required:
+        - data
+        - total
+
+    CreateBaoTriRequest:
+      type: object
+      properties:
+        id_xe:
+          type: integer
+        mo_ta:
+          type: string
+        ngay_bat_dau:
+          type: string
+          nullable: true
+        chi_phi:
+          type: number
+          nullable: true
+      required:
+        - id_xe
+        - mo_ta
+
+    UpdateBaoTriRequest:
+      type: object
+      properties:
+        trang_thai:
+          type: string
+        ngay_ket_thuc:
+          type: string
+          nullable: true
+        chi_phi:
+          type: number
+          nullable: true
+        ghi_chu:
+          type: string
+          nullable: true
+
+    KhuyenMai:
+      type: object
+      properties:
+        id_khuyenmai:
+          type: integer
+        ma_khuyen_mai:
+          type: string
+        ten_khuyen_mai:
+          type: string
+        loai_giam:
+          type: string
+        gia_tri_giam:
+          type: number
+        dieu_kien_ap_dung:
+          type: number
+          nullable: true
+        ngay_bat_dau:
+          type: string
+        ngay_ket_thuc:
+          type: string
+        so_luong:
+          type: integer
+          nullable: true
+        da_su_dung:
+          type: integer
+        trang_thai:
+          type: string
+      required:
+        - id_khuyenmai
+        - ma_khuyen_mai
+        - ten_khuyen_mai
+        - loai_giam
+        - gia_tri_giam
+        - ngay_bat_dau
+        - ngay_ket_thuc
+        - trang_thai
+
+    KhuyenMaiListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/KhuyenMai"
+      required:
+        - data
+
+    CreateKhuyenMaiRequest:
+      type: object
+      properties:
+        ma_khuyen_mai:
+          type: string
+        ten_khuyen_mai:
+          type: string
+        loai_giam:
+          type: string
+          enum: [phan_tram, so_tien]
+        gia_tri_giam:
+          type: number
+        dieu_kien_ap_dung:
+          type: number
+          nullable: true
+        ngay_bat_dau:
+          type: string
+        ngay_ket_thuc:
+          type: string
+        so_luong:
+          type: integer
+          nullable: true
+      required:
+        - ma_khuyen_mai
+        - ten_khuyen_mai
+        - loai_giam
+        - gia_tri_giam
+        - ngay_bat_dau
+        - ngay_ket_thuc
+
+    ApplyKhuyenMaiRequest:
+      type: object
+      properties:
+        ma_khuyen_mai:
+          type: string
+        tong_tien:
+          type: number
+      required:
+        - ma_khuyen_mai
+        - tong_tien
+
+    ApplyKhuyenMaiResponse:
+      type: object
+      properties:
+        id_khuyenmai:
+          type: integer
+        so_tien_giam:
+          type: number
+        tong_tien_sau_giam:
+          type: number
+        ten_khuyen_mai:
+          type: string
+      required:
+        - id_khuyenmai
+        - so_tien_giam
+        - tong_tien_sau_giam
+        - ten_khuyen_mai
+
+    DanhGia:
+      type: object
+      properties:
+        id_danhgia:
+          type: integer
+        id_khach:
+          type: integer
+        id_donthue:
+          type: integer
+        diem_danh_gia:
+          type: integer
+        noi_dung:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+        ho_ten_khach:
+          type: string
+          nullable: true
+      required:
+        - id_danhgia
+        - id_khach
+        - id_donthue
+        - diem_danh_gia
+        - created_at
+
+    DanhGiaListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/DanhGia"
+        avg_diem:
+          type: number
+          nullable: true
+      required:
+        - data
+
+    CreateDanhGiaRequest:
+      type: object
+      properties:
+        id_donthue:
+          type: integer
+        diem_danh_gia:
+          type: integer
+        noi_dung:
+          type: string
+          nullable: true
+      required:
+        - id_donthue
+        - diem_danh_gia
+
+    GioHang:
+      type: object
+      properties:
+        id_giohang:
+          type: integer
+        id_khach:
+          type: integer
+        chi_tiet:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChiTietGioHang"
+      required:
+        - id_giohang
+        - id_khach
+        - chi_tiet
+
+    ChiTietGioHang:
+      type: object
+      properties:
+        id_ctgiohang:
+          type: integer
+        id_giohang:
+          type: integer
+        id_xe:
+          type: integer
+        ngay_bat_dau:
+          type: string
+          nullable: true
+        ngay_ket_thuc:
+          type: string
+          nullable: true
+        xe:
+          $ref: "#/components/schemas/Xe"
+          nullable: true
+      required:
+        - id_ctgiohang
+        - id_giohang
+        - id_xe
+
+    ThemGioHangRequest:
+      type: object
+      properties:
+        id_xe:
+          type: integer
+        ngay_bat_dau:
+          type: string
+          nullable: true
+        ngay_ket_thuc:
+          type: string
+          nullable: true
+      required:
+        - id_xe
+
+    GiayTo:
+      type: object
+      properties:
+        id_giayto:
+          type: integer
+        id_nguoilai:
+          type: integer
+          nullable: true
+        loai_giay:
+          type: string
+        duong_dan:
+          type: string
+        trang_thai:
+          type: string
+          nullable: true
+      required:
+        - id_giayto
+        - loai_giay
+        - duong_dan
+
+    KhachHang:
+      type: object
+      properties:
+        id_khach:
+          type: integer
+        ho_ten:
+          type: string
+        so_dien_thoai:
+          type: string
+        email:
+          type: string
+          nullable: true
+        dia_chi:
+          type: string
+          nullable: true
+        ngay_sinh:
+          type: string
+          nullable: true
+        so_don_thue:
+          type: integer
+          nullable: true
+        created_at:
+          type: string
+      required:
+        - id_khach
+        - ho_ten
+        - so_dien_thoai
+        - created_at
+
+    KhachHangListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/KhachHang"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+        total_pages:
+          type: integer
+      required:
+        - data
+        - total
+        - page
+        - limit
+        - total_pages
+
+    NhanVien:
+      type: object
+      properties:
+        id_nhanvien:
+          type: integer
+        ho_ten:
+          type: string
+        so_dien_thoai:
+          type: string
+          nullable: true
+        chuc_vu:
+          type: string
+          nullable: true
+        email:
+          type: string
+          nullable: true
+      required:
+        - id_nhanvien
+        - ho_ten
+
+    NhanVienListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/NhanVien"
+      required:
+        - data
+
+    DashboardStats:
+      type: object
+      properties:
+        tong_xe:
+          type: integer
+        xe_san_sang:
+          type: integer
+        xe_dang_su_dung:
+          type: integer
+        xe_dang_bao_tri:
+          type: integer
+        don_thue_hom_nay:
+          type: integer
+        doanh_thu_thang:
+          type: number
+        don_cho_xac_nhan:
+          type: integer
+        ticket_chua_xu_ly:
+          type: integer
+      required:
+        - tong_xe
+        - xe_san_sang
+        - xe_dang_su_dung
+        - xe_dang_bao_tri
+        - don_thue_hom_nay
+        - doanh_thu_thang
+        - don_cho_xac_nhan
+        - ticket_chua_xu_ly

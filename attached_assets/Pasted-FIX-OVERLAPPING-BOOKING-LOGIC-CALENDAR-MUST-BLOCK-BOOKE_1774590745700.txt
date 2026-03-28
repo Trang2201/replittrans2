@@ -1,0 +1,136 @@
+FIX OVERLAPPING BOOKING LOGIC (CALENDAR MUST BLOCK BOOKED TIME)
+
+IMPORTANT:
+
+* Current system allows selecting ANY date
+* This is WRONG
+* You MUST implement real booking validation
+
+=====================================
+
+1. FETCH BOOKED SCHEDULE BY VEHICLE
+   =====================================
+
+When user selects vehicle(s):
+
+→ Call API:
+
+GET /api/bookings?vehicleIds=[...]
+
+---
+
+Response must include:
+
+* id_xe
+* ngay_thue
+* ngay_tra
+
+=====================================
+2. CHECK OVERLAP LOGIC (MANDATORY)
+==================================
+
+Define:
+
+existing_start = booking.ngay_thue
+existing_end = booking.ngay_tra
+
+new_start = selected start date
+new_end = selected end date
+
+---
+
+OVERLAP CONDITION:
+
+new_start < existing_end
+AND new_end > existing_start
+
+---
+
+IF TRUE:
+→ BLOCK selection
+→ show message:
+"Xe đã được đặt trong thời gian này"
+
+=====================================
+3. DISABLE DATES IN CALENDAR UI
+===============================
+
+Calendar MUST:
+
+* Highlight booked dates in RED
+* Disable those dates (cannot click)
+
+---
+
+If using date picker library:
+
+→ use "disabledDate" or equivalent
+
+Example:
+
+disabledDate = (date) => {
+return bookedRanges.some(range =>
+date >= range.start && date <= range.end
+)
+}
+
+=====================================
+4. HANDLE MULTIPLE VEHICLES
+===========================
+
+If user selects multiple vehicles:
+
+→ Merge all booked ranges
+
+→ Disable ALL conflicting dates
+
+---
+
+User can only select time if:
+
+ALL selected vehicles are available
+
+=====================================
+5. VALIDATE BEFORE SUBMIT
+=========================
+
+Before creating order:
+
+→ Re-check overlap again (server-side)
+
+IF conflict:
+→ reject request
+→ return error
+
+=====================================
+6. DEBUG REQUIRED
+=================
+
+Add log:
+
+console.log("Booked ranges:", bookedRanges)
+
+Verify:
+
+* API returns correct data
+* Calendar reflects disabled dates
+
+=====================================
+7. DO NOT IGNORE THIS
+=====================
+
+Current behavior:
+→ User can book overlapping time
+
+This is CRITICAL BUG
+
+You MUST fix:
+
+✔ fetch booking data
+✔ disable calendar
+✔ prevent overlap
+
+=====================================
+FINAL GOAL:
+User CANNOT select time already booked
+======================================

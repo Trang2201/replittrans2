@@ -1,0 +1,314 @@
+Build a complete Customer Management (CRM) module.
+
+IMPORTANT:
+- Do NOT explain
+- Write actual working code
+- Modify existing project files
+- Keep UI consistent with admin dashboard
+- Reuse existing components if possible
+
+=====================================
+1. DATABASE UPDATE
+=====================================
+
+Update KHACH_HANG:
+
+- Add column:
+  ngay_tao DATETIME DEFAULT CURRENT_TIMESTAMP
+
+=====================================
+2. CUSTOMER MODULE (2 TABS)
+=====================================
+
+Create module "Khách hàng" with 2 tabs:
+
+- Tab 1: Thông tin khách hàng
+- Tab 2: Phân khúc khách hàng
+
+-------------------------------------
+TAB 1: CUSTOMER LIST
+-------------------------------------
+
+Display table:
+
+- STT
+- Ngày tạo
+- Mã KH (KH00001)
+- Tên khách hàng
+- SĐT
+- Email
+- Giới tính
+- Quốc tịch
+- Địa chỉ
+- Số đơn
+- Tổng chi tiêu
+
+-------------------------------------
+
+DATA LOGIC:
+
+- COUNT DON_THUE.id_don by id_khach
+- SUM tong_tien_du_kien WHERE trang_thai != 'huy'
+
+-------------------------------------
+
+FORMAT:
+
+Mã KH:
+"KH" + id_khach.padStart(5, "0")
+
+-------------------------------------
+
+TOP CARDS:
+
+- Tổng khách hàng
+- Khách mới tháng này
+- Tổng doanh thu
+
+-------------------------------------
+
+FEATURES:
+
+- Search
+- Click row → open popup
+
+=====================================
+3. CUSTOMER DETAIL POPUP
+=====================================
+
+Popup with 2 tabs:
+
+-------------------------------------
+TAB 1: THÔNG TIN
+-------------------------------------
+
+- Show all customer info
+- Show:
+  + Tổng đơn
+  + Tổng chi tiêu
+
+Top right:
+- Button Sửa
+- Button Xóa (confirm before delete)
+
+-------------------------------------
+TAB 2: ĐƠN THUÊ
+-------------------------------------
+
+Display orders as CARD LIST (not table)
+
+Each card shows:
+
+- Mã đơn (DH00001)
+- Trạng thái (badge)
+- Ngày đặt (date + time)
+- Tổng tiền
+- Đã thanh toán
+
+-------------------------------------
+
+DATA:
+
+SELECT 
+  d.id_don,
+  d.ngay_dat,
+  d.tong_tien_du_kien,
+  d.trang_thai,
+  SUM(h.so_tien) as da_thanh_toan
+FROM DON_THUE d
+LEFT JOIN HOP_DONG hd ON d.id_don = hd.id_don
+LEFT JOIN HOA_DON h ON h.id_hopdong = hd.id_hopdong 
+  AND h.trang_thai = 'da_thanh_toan'
+WHERE d.id_khach = ?
+GROUP BY d.id_don
+
+-------------------------------------
+
+CLICK ORDER:
+
+→ navigate to /admin/orders/:id_don
+
+-------------------------------------
+
+EMPTY:
+
+"Khách hàng chưa có đơn thuê"
+
+=====================================
+4. CREATE CUSTOMER
+=====================================
+
+Button: "Thêm khách hàng"
+
+Popup form:
+
+- Ngày tạo (optional)
+- Tên khách (required)
+- SĐT
+- Email
+- Giới tính
+- Quốc tịch
+- Địa chỉ
+
+Insert into KHACH_HANG
+
+=====================================
+5. SEGMENT TAB (PHÂN KHÚC)
+=====================================
+
+Display PHAN_KHUC list:
+
+- tên phân khúc
+- min_so_lan_thue
+- min_tong_tien
+
+-------------------------------------
+
+BUTTON:
+- Thêm phân khúc
+
+-------------------------------------
+
+BUTTON:
+- Phân khúc khách hàng
+
+LOGIC:
+
+For each customer:
+- count orders
+- sum spending
+
+Assign segment where:
+- so_don >= min_so_lan_thue
+- tong_tien >= min_tong_tien
+
+-------------------------------------
+
+DISPLAY:
+
+Each segment shows:
+- Tên phân khúc
+- Số lượng khách
+
+-------------------------------------
+
+CLICK SEGMENT:
+
+→ open popup
+
+=====================================
+6. SEGMENT CUSTOMER POPUP
+=====================================
+
+Display customers as CARD LIST
+
+Each card shows:
+
+- Avatar (first letter)
+- Tên khách hàng
+- Phân khúc (badge)
+- Số đơn
+- Tổng chi tiêu
+- Trạng thái liên hệ
+
+-------------------------------------
+
+RIGHT SIDE BUTTONS:
+
+- Call → tel:
+- Chat → open message module
+- View → open Customer Detail Popup
+
+-------------------------------------
+
+CLICK CARD:
+
+→ open Customer Detail Popup
+
+-------------------------------------
+
+STYLE:
+
+- CRM card UI
+- Hover effect
+- Highlight VIP
+
+=====================================
+7. AI PROMOTION SUGGESTION
+=====================================
+
+Add button: "Gợi ý khuyến mãi"
+
+When click:
+
+Generate suggestion per segment:
+
+- New:
+  "Giảm 10% đơn đầu"
+
+- Potential:
+  "Combo ưu đãi"
+
+- Loyal:
+  "Tích điểm đổi quà"
+
+- VIP:
+  "Ưu đãi riêng + chăm sóc đặc biệt"
+
+-------------------------------------
+
+Display inside segment card:
+
+Title: "Gợi ý AI"
+
+-------------------------------------
+
+OPTIONAL:
+
+Call OpenAI API for dynamic suggestion
+
+=====================================
+8. MESSAGING / EMAIL
+=====================================
+
+Add buttons:
+
+- Nhắn tin
+- Gửi email
+
+-------------------------------------
+
+Allow:
+
+- gửi cho 1 khách
+- gửi cho cả phân khúc
+
+-------------------------------------
+
+Template:
+
+"Chào {{ten}}, chúng tôi có ưu đãi dành riêng cho bạn..."
+
+-------------------------------------
+
+Save message history
+
+=====================================
+9. FIX SIDEBAR BUG
+=====================================
+
+Fix issue:
+
+- Sidebar disappears when opening Customer module
+
+Solution:
+
+- Wrap Customer page in main layout
+- Ensure sidebar component is always rendered
+
+=====================================
+FINAL GOAL:
+- Full CRM module
+- Modern UI
+- Similar to SaaS system
+=====================================

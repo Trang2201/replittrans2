@@ -1,0 +1,229 @@
+Fix and enhance the entire customer booking flow, order detail behavior, and role-based UI.
+
+---
+
+1. REMOVE WRONG UI (CRITICAL)
+
+---
+
+Remove completely from CUSTOMER (khach) interface:
+
+* HoaDon edit/config tab
+* HopDong edit/config tab
+
+Customer MUST NOT see:
+
+* toggle switches
+* config forms
+* edit UI
+
+Only ADMIN / NHANVIEN can access those features.
+
+---
+
+2. ORDER DETAIL (CUSTOMER)
+
+---
+
+When customer clicks an order:
+
+* Must open Order Detail page
+* Show full information:
+
+  * xe
+  * thoi gian thue
+  * tong tien
+  * trang thai
+
+---
+
+## ORDER STATUS FILTER
+
+In "Don thue" page:
+
+* Add filter buttons:
+
+  * Cho xac nhan
+  * Da xac nhan
+  * Dang thue
+  * Hoan thanh
+  * Huy
+
+* Clicking button filters orders
+
+---
+
+3. BIKE AVAILABILITY LOGIC
+
+---
+
+* A xe can be booked multiple times IF time does not overlap
+
+---
+
+## UI REQUIREMENT
+
+In Bike Detail page:
+
+* Show calendar or date picker
+* Display booked time slots:
+
+  * booked → disabled (red)
+  * available → selectable
+
+---
+
+4. AFTER BOOKING
+
+---
+
+* After customer creates order:
+
+  * Remove that xe from GioHang
+
+---
+
+5. PROMOTION CODE
+
+---
+
+In booking page:
+
+* Add input:
+  "Nhap ma khuyen mai"
+
+* Validate code
+
+* Apply discount to tong_tien
+
+---
+
+6. CUSTOMER PROFILE (AVATAR DROPDOWN)
+
+---
+
+When hover avatar:
+
+Show dropdown:
+
+1. Tai khoan ca nhan
+2. Don thue
+
+---
+
+## TAI KHOAN CA NHAN
+
+* Show info:
+
+  * ten
+  * email
+  * sdt
+  * dia chi
+
+* Allow edit:
+
+  * ten
+  * dia chi
+
+* Add button:
+  "Doi mat khau"
+  → must follow existing use case logic
+
+---
+
+## DON THUE TAB
+
+* Show all orders
+* Filter by status
+* Click → open order detail
+
+---
+
+7. CONTRACT FLOW
+
+---
+
+WHEN NHANVIEN APPROVES ORDER:
+
+* Show button: "Gui hop dong"
+
+ON CLICK:
+
+* Create HopDong in database
+* trang_thai = "chua_ky"
+
+---
+
+## CUSTOMER SIDE
+
+When order is approved:
+
+* Show button: "Ky hop dong"
+
+ON CLICK:
+
+* Open popup:
+
+  * show contract content
+
+Buttons:
+
+* Huy
+* Xac nhan
+
+ON CONFIRM:
+
+* Show success message
+* Update HopDong.trang_thai = "da_ky"
+
+---
+
+8. DEPOSIT FLOW
+
+---
+
+After contract signed:
+
+* Replace button "Ky hop dong" → "Dat coc"
+
+ON CLICK:
+
+* Show popup:
+  choose:
+
+  * Online
+  * Thanh toan truc tiep
+
+---
+
+IF ONLINE:
+
+* Show bank info of owner
+* Confirm → show success
+
+---
+
+IF OFFLINE:
+
+* Confirm → hide button
+
+---
+
+9. IMPORTANT RULES
+
+---
+
+* Must respect role:
+  khach → view only
+  admin/nhanvien → full control
+
+* Must connect database:
+  DonThue → HopDong → HoaDon
+
+* Must NOT create duplicate UI in customer side
+
+---
+
+## START
+
+Fix role-based UI first, then implement booking flow, then contract + deposit flow.

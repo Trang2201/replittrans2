@@ -1,0 +1,138 @@
+Fix critical backend errors in order creation (DonThue).
+
+=====================================
+
+1. FIX ERROR 500 WHEN CREATING ORDER
+   =====================================
+
+Add try-catch and console logging:
+
+try {
+// create order
+} catch (error) {
+console.error("Create order error:", error);
+return res.status(500).json({ message: error.message });
+}
+
+---
+
+Log full error to console
+
+=====================================
+2. FIX INSERT FLOW (VERY IMPORTANT)
+===================================
+
+Correct flow:
+
+Step 1: Insert into DonThue
+
+INSERT INTO DonThue (...)
+RETURNING id_don
+
+---
+
+Step 2: Insert into ChiTietDonThue
+
+INSERT INTO ChiTietDonThue (
+id_don,
+id_xe,
+gia_thue,
+ngay_thue,
+ngay_tra,
+noi_nhan_xe,
+noi_tra_xe
+)
+
+---
+
+IMPORTANT:
+
+* id_don must come from step 1
+* id_xe must NOT be null
+
+---
+
+3. ADD VALIDATION BEFORE INSERT
+
+---
+
+Check:
+
+IF (!id_xe) → throw error "Missing vehicle"
+
+IF (!ngay_thue || !ngay_tra) → throw error
+
+---
+
+4. ENSURE DATABASE FIELDS MATCH
+
+---
+
+Check ChiTietDonThue columns:
+
+* id_don (NOT NULL)
+* id_xe (NOT NULL)
+* gia_thue
+* ngay_thue
+* ngay_tra
+* noi_nhan_xe
+* noi_tra_xe
+
+---
+
+If mismatch → fix column names
+
+=====================================
+5. FIX FRONTEND API CALL
+========================
+
+Ensure payload includes:
+
+{
+id_khach,
+id_xe,
+ngay_thue,
+ngay_tra,
+noi_nhan_xe,
+noi_tra_xe
+}
+
+---
+
+Log before sending:
+
+console.log("Payload:", data);
+
+=====================================
+6. FIX ORDER DETAIL QUERY
+=========================
+
+Use JOIN:
+
+SELECT dt.*, ct.*, x.ten_xe, x.bien_so
+FROM DonThue dt
+LEFT JOIN ChiTietDonThue ct ON dt.id_don = ct.id_don
+LEFT JOIN Xe x ON ct.id_xe = x.id_xe
+
+---
+
+=====================================
+7. FAIL-SAFE UI
+===============
+
+If no vehicle:
+
+→ show "Không có thông tin xe"
+
+=====================================
+8. FINAL CHECK
+==============
+
+* Create order must NOT return 500
+* ChiTietDonThue must always have data
+* Order detail must show vehicle
+* Console must log errors clearly
+
+=====================================
+START FIXING NOW
+================

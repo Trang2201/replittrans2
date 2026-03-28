@@ -1,0 +1,179 @@
+Implement Vehicle Detail and Accessory Module with Full UI and Navigation
+
+IMPORTANT:
+- Do NOT explain
+- Write real working code
+- Follow UI behavior EXACTLY
+- Keep sidebar ALWAYS visible
+- Use page navigation (NOT modal)
+
+=====================================
+1. VEHICLE LIST INTERACTION
+=====================================
+
+In Vehicle List:
+
+- Each row must be clickable
+- On hover:
+  - border = yellow
+  - background = white (no change)
+  - cursor = pointer
+
+-------------------------------------
+
+When click row:
+
+→ navigate to:
+
+/admin/vehicles/:id
+
+(NOT popup)
+
+=====================================
+2. VEHICLE DETAIL PAGE
+=====================================
+
+Create full page (NOT modal)
+
+-------------------------------------
+
+TOP:
+
+- Button: "← Quay lại danh sách"
+→ navigate to /admin/xe
+
+-------------------------------------
+
+RIGHT SIDE:
+
+- Button "Sửa"
+- Button "Xóa"
+
+-------------------------------------
+
+TABS:
+
+- Thông tin xe
+- Lịch
+- Phụ kiện
+
+=====================================
+3. TAB: THÔNG TIN XE
+=====================================
+
+Display ALL fields from XE table:
+
+- biển số
+- tên xe
+- hãng
+- màu
+- năm sản xuất
+- loại
+- giá/ngày
+- trạng thái (badge UI)
+
+-------------------------------------
+
+Use clean card layout
+
+=====================================
+4. TAB: LỊCH (CALENDAR)
+=====================================
+
+Display calendar UI
+
+-------------------------------------
+
+Highlight:
+
+- Đã đặt → màu vàng
+- Đang thuê → màu xanh
+- Bảo trì → màu xám
+
+-------------------------------------
+
+Data source:
+
+- DON_THUE (booking)
+- HOP_DONG (active rental)
+- BAO_TRI (maintenance)
+
+-------------------------------------
+
+Rules:
+
+- Show date ranges
+- Disable booked time
+
+=====================================
+5. TAB: PHỤ KIỆN
+=====================================
+
+Display list of accessories of vehicle
+
+-------------------------------------
+
+Each accessory:
+
+- clickable row
+- hover = yellow border
+
+-------------------------------------
+
+When click:
+
+→ open popup with full info:
+
+- tên phụ kiện
+- giá
+- trạng thái
+- mô tả
+
+=====================================
+6. SIDEBAR (CRITICAL)
+=====================================
+
+- Sidebar MUST always be visible
+- Wrap Vehicle Detail page inside Layout
+
+=====================================
+7. BACK NAVIGATION
+=====================================
+
+Button:
+
+"← Quay lại danh sách"
+
+→ must go to:
+
+/admin/xe
+
+-------------------------------------
+
+Do NOT use history.back()
+
+=====================================
+8. CLICKABLE STYLE (GLOBAL)
+=====================================
+
+Apply to:
+
+- vehicle rows
+- accessory rows
+
+-------------------------------------
+
+Style:
+
+- border yellow on hover
+- cursor pointer
+- no background change
+
+=====================================
+FINAL:
+- Vehicle list → detail page
+- Detail page with 3 tabs
+- Calendar working
+- Accessories popup
+- UI consistent
+- Sidebar always visible

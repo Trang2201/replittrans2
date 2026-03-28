@@ -1,0 +1,158 @@
+Build a complete Customer Management module.
+
+IMPORTANT:
+- Do NOT explain
+- Write actual working code
+- Modify existing project files
+
+=====================================
+1. DATABASE UPDATE
+=====================================
+
+Update KHACH_HANG:
+
+- Add column:
+  ngay_tao DATETIME DEFAULT CURRENT_TIMESTAMP
+
+=====================================
+2. CUSTOMER LIST PAGE
+=====================================
+
+Create 2 tabs:
+- Thông tin khách hàng
+- Phân khúc khách hàng
+
+-------------------------------------
+
+TABLE COLUMNS:
+
+- STT
+- Ngày tạo
+- Mã KH (format KH00001)
+- Tên khách hàng
+- SĐT
+- Email
+- Giới tính
+- Quốc tịch
+- Địa chỉ
+- Số đơn
+- Tổng chi tiêu
+
+-------------------------------------
+
+DATA LOGIC:
+
+- COUNT DON_THUE.id_don BY id_khach
+- SUM tong_tien_du_kien WHERE trang_thai != 'huy'
+
+-------------------------------------
+
+FORMAT:
+
+Mã KH:
+"KH" + id_khach.padStart(5, "0")
+
+-------------------------------------
+
+TOP CARDS:
+
+- Tổng khách hàng
+- Khách mới tháng này
+- Tổng doanh thu
+
+-------------------------------------
+
+FEATURES:
+
+- Search khách hàng
+- Click row → open popup
+
+=====================================
+3. CUSTOMER DETAIL POPUP
+=====================================
+
+Tabs:
+- Thông tin
+- Đơn thuê
+
+Display:
+- Thông tin khách
+- Tổng đơn
+- Tổng chi tiêu
+
+-------------------------------------
+
+Top right:
+- Sửa
+- Xóa
+
+=====================================
+4. CREATE CUSTOMER
+=====================================
+
+Button: Thêm khách hàng
+
+Fields:
+- Ngày tạo (optional)
+- Tên khách (required)
+- SĐT
+- Email
+- Giới tính
+- Quốc tịch
+- Địa chỉ
+
+=====================================
+5. CUSTOMER SEGMENT TAB
+=====================================
+
+Display PHAN_KHUC
+
+Fields:
+- tên
+- min_so_lan_thue
+- min_tong_tien
+
+-------------------------------------
+
+BUTTON:
+- Thêm phân khúc
+
+-------------------------------------
+
+BUTTON:
+- Phân khúc khách hàng
+
+LOGIC:
+
+For each customer:
+- count orders
+- sum spending
+
+Assign if:
+- so_don >= min_so_lan_thue
+- tong_tien >= min_tong_tien
+
+-------------------------------------
+
+Display:
+- số lượng khách mỗi phân khúc
+
+Click:
+→ popup list khách
+
+=====================================
+6. API
+=====================================
+
+GET /customers
+GET /customers/:id
+POST /customers
+DELETE /customers/:id
+
+GET /segments
+POST /segments
+POST /segments/run
+
+=====================================
+FINAL:
+Fully working module

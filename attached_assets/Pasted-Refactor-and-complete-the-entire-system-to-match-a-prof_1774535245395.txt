@@ -1,0 +1,179 @@
+Refactor and complete the entire system to match a professional SaaS dashboard and ensure ALL modules and features are fully implemented.
+
+---
+
+## SIDEBAR STRUCTURE (STRICT)
+
+Dashboard
+
+KINH DOANH:
+
+* DonThue
+* KhachHang
+* GiayTo
+* HopDong
+* HoaDon
+* KhuyenMai
+
+TAI SAN:
+
+* Xe
+* PhuKien
+* HinhAnhXe
+
+VAN HANH:
+
+* LichCongViec (calendar view)
+* CongViec
+* BaoTri
+* DuLieuXe
+
+HO TRO:
+
+* TinNhan
+* Ticket
+
+NHAN SU:
+
+* NhanVien
+* TaiKhoan
+
+HE THONG:
+
+* ThongBaoNoiBo
+
+BAO CAO:
+
+* BaoCaoThongKe (must look like analytics dashboard with cards + charts)
+
+---
+
+## CRITICAL REQUIREMENTS
+
+* ALL modules above MUST exist in sidebar
+* NO module can be missing
+* Each module must have a working page (NOT empty)
+
+---
+
+## FIX EXISTING ISSUES
+
+1. Pages showing empty (like PhuKien):
+
+* Must display table/list
+* If no data → show mock data
+
+2. Missing modules:
+
+* Create all missing pages and routes
+
+---
+
+## SPECIFIC FEATURE REQUIREMENTS
+
+HinhAnhXe:
+
+* Display images by xe
+* Add button:
+  "+ Them anh"
+* Allow:
+
+  * Upload image
+  * Set as main image
+  * Delete image
+
+---
+
+TinNhan (IMPORTANT – LIKE REFERENCE UI):
+
+* Build chat interface like modern apps:
+
+  * Left: list of conversations
+  * Right: chat messages
+* Support:
+
+  * Send message
+  * Display message history
+* DO NOT build Facebook API integration
+* Use internal chat only
+
+---
+
+Ticket:
+
+* List tickets
+* View detail
+* Reply (PhanHoiTicket)
+
+---
+
+BaoCaoThongKe:
+
+* Display:
+
+  * Tổng đơn
+  * Doanh thu
+  * Tỷ lệ hoàn thành
+* Use cards + simple chart
+
+---
+
+ThongBaoNoiBo:
+
+* Show list of notifications
+* Trigger when:
+
+  * DonThue updated
+  * GiayTo invalid
+  * Payment completed
+
+---
+
+## CUSTOMER WEBSITE (IMPORTANT ADDITION)
+
+Add a "Ho tro" (Support) page in customer-facing website.
+
+Features:
+
+1. Send Ticket
+
+* Form:
+
+  * tieu_de
+  * noi_dung
+
+2. Chat (TinNhan)
+
+* Simple chat UI with staff
+
+3. Contact options:
+
+* Show phone number
+* Show email
+
+---
+
+## UI REQUIREMENTS
+
+* Use modern SaaS layout
+* Sidebar grouped correctly
+* Highlight active menu
+* No empty screens
+
+---
+
+## IMPORTANT RULES
+
+* Do NOT change database schema
+* Do NOT remove existing features
+* Must ensure UI is usable (not placeholder)
+
+---
+
+## START
+
+1. Fix missing sidebar modules
+2. Fix empty pages
+3. Implement HinhAnhXe upload UI
+4. Build chat UI
+5. Add customer support page

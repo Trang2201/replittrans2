@@ -1,0 +1,198 @@
+Extend the system to include a demo Admin account and full role-based dashboards for Admin and Staff, based on the business workflows and use cases.
+
+---
+
+## DEMO ADMIN ACCOUNT (REQUIRED)
+
+Create a default Admin account:
+
+* ten_tai_khoan: admin
+* mat_khau: 123456
+* vai_tro: "admin"
+* trang_thai: "active"
+
+This account must be inserted automatically into the database when the system starts.
+
+---
+
+## ROLE-BASED ACCESS (STRICT)
+
+System has 3 roles:
+
+1. khach
+2. nhanvien
+3. admin
+
+After login:
+
+* khach → homepage
+* nhanvien → /dashboard
+* admin → /admin
+
+---
+
+## ADMIN FEATURES (CHU CUA HANG)
+
+Admin has full system control:
+
+1. NHAN SU
+
+* Create / edit / deactivate NhanVien
+* Automatically create TaiKhoan for NhanVien
+* Assign role = "nhanvien"
+
+2. KINH DOANH
+
+* View all DonThue
+* Monitor GiayTo validation
+* Monitor HopDong & HoaDon
+* View KhachHang list
+
+3. TAI SAN
+
+* Add / edit / hide Xe (hien_thi boolean)
+* Manage PhuKien
+* Manage HinhAnhXe
+
+4. VAN HANH
+
+* View BaoTri
+* View CongViec (calendar)
+* View DuLieuXe
+
+5. HO TRO
+
+* View Ticket
+* View TinNhan
+
+6. BAO CAO
+
+* View revenue
+* View number of orders
+* Dashboard analytics
+
+---
+
+## STAFF FEATURES (NHAN VIEN)
+
+Based on workflow:
+
+1. DON THUE
+
+* View DonThue
+* Approve / reject đơn
+
+2. GIAY TO (IMPORTANT)
+
+* Check GiayTo before approval
+* If invalid:
+  → set "khong_hop_le"
+  → notify customer
+* If valid:
+  → approve DonThue
+
+3. HOP DONG
+
+* Trigger contract after approval
+* Monitor signing
+* If not signed in 24h → auto cancel DonThue
+
+4. GIAO / NHAN XE
+
+* Update trạng thái:
+
+  * cho_nhan_xe → dang_thue → hoan_tat
+* Update Xe.trang_thai accordingly
+
+5. SU CO & DOI XE
+
+* Handle incident report
+* If needed → replace xe
+* Update DonThue + Xe
+
+6. BAO TRI
+
+* Create BaoTri
+* Update trạng thái bảo trì
+
+7. HO TRO
+
+* Reply Ticket (PhanHoiTicket)
+* Chat with customer (TinNhan)
+
+---
+
+## SIDEBAR STRUCTURE
+
+Dashboard
+
+KINH DOANH:
+
+* DonThue
+* KhachHang
+* GiayTo
+* HopDong
+* HoaDon
+* KhuyenMai
+
+TAI SAN:
+
+* Xe
+* PhuKien
+* HinhAnhXe
+
+VAN HANH:
+
+* CongViec (calendar)
+* BaoTri
+* DuLieuXe
+
+HO TRO:
+
+* TinNhan
+* Ticket
+
+NHAN SU:
+
+* NhanVien
+* TaiKhoan
+
+HE THONG:
+
+* ThongBaoNoiBo
+
+BAO CAO:
+
+* BaoCao
+* Dashboard analytics
+
+---
+
+## IMPORTANT WORKFLOW RULES
+
+* Must validate GiayTo before approving DonThue
+* Must create HopDong after DonThue
+* Must require OTP signing
+* Must auto cancel if not signed in 24h
+* Must handle:
+
+  * đổi xe khi sự cố
+  * gia hạn đơn thuê
+* Must follow all trạng thái defined in database
+
+---
+
+## IMPORTANT
+
+* Do NOT change database schema
+* Do NOT remove any feature
+* Must follow exact business logic
+
+---
+
+## START
+
+1. Create demo admin account
+2. Implement role-based routing
+3. Build admin dashboard
+4. Build staff dashboard

@@ -1,0 +1,149 @@
+Fix routing + order detail issues in admin system.
+
+=====================================
+
+1. FIX 404 ERROR WHEN CLICK "QUAY LẠI"
+   =====================================
+
+Problem:
+
+* Clicking "Quay lại" leads to 404 page
+
+Fix:
+
+* Ensure route "/don-thue" is registered in router
+
+Example:
+
+* /admin/don-thue → Order list page
+
+Update back button:
+
+Instead of:
+
+* navigate(-1)
+
+Use:
+
+* navigate("/admin/don-thue")
+
+---
+
+Also verify:
+
+* Route exists in router config
+* Component is correctly mapped
+
+=====================================
+2. FIX ORDER DETAIL MISSING DATA
+================================
+
+Problem:
+
+* Some orders (e.g. DH00002) do not show vehicle info, time, location
+
+Cause:
+
+* Missing or incorrect data in ChiTietDonThue
+* OR missing JOIN query
+
+Fix backend:
+
+Query must JOIN:
+
+SELECT *
+FROM DonThue dt
+LEFT JOIN ChiTietDonThue ct ON dt.id_don = ct.id_don
+LEFT JOIN Xe x ON ct.id_xe = x.id_xe
+LEFT JOIN KhachHang kh ON dt.id_khach = kh.id_khach
+
+---
+
+Frontend must display:
+
+* Ten xe (from Xe)
+* Bien so
+* Ngay thue, ngay tra
+* Noi nhan xe, noi tra xe
+
+---
+
+Also:
+
+If ct.id_xe is NULL:
+→ show message: "Chưa có thông tin xe"
+
+=====================================
+3. FIX ROUTING FOR ALL MODULES (VERY IMPORTANT)
+===============================================
+
+Problem:
+
+* URL always stays /admin
+* Modules do not change route
+
+Fix:
+
+Implement real routing for each module:
+
+---
+
+Routes:
+
+/admin/dashboard
+/admin/don-thue
+/admin/khach-hang
+/admin/giay-to
+/admin/hop-dong
+/admin/hoa-don
+/admin/khuyen-mai
+/admin/xe
+/admin/phu-kien
+/admin/hinh-anh-xe
+/admin/cong-viec
+/admin/bao-tri
+/admin/du-lieu-xe
+/admin/tin-nhan
+/admin/ticket
+/admin/nhan-vien
+/admin/tai-khoan
+/admin/thong-bao
+/admin/bao-cao
+
+---
+
+Sidebar navigation must use:
+
+<Link to="/admin/don-thue">
+or
+navigate("/admin/don-thue")
+
+---
+
+Each route must load separate component
+
+---
+
+4. DEFAULT REDIRECT
+
+---
+
+When accessing:
+
+* /admin
+
+Auto redirect to:
+→ /admin/dashboard
+
+=====================================
+5. FINAL CHECK
+==============
+
+* Clicking menu updates URL ✔
+* No more 404 ✔
+* Order detail always shows correct data ✔
+* Back button works ✔
+
+=====================================
+START FIXING NOW
+================

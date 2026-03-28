@@ -1,0 +1,334 @@
+You are a senior full-stack software engineer.
+
+I want you to build a complete web-based motorbike rental system based EXACTLY on the following business requirements, ERD, and workflows.
+
+Your responsibilities:
+
+* Design system architecture
+* Generate backend + frontend code
+* Ensure database consistency
+* Follow clean architecture and scalable practices
+
+---
+
+## TECH STACK
+
+* Frontend: React (Next.js preferred)
+* Backend: Node.js (Express)
+* Database: PostgreSQL
+* ORM: Prisma
+* Authentication: JWT
+* File upload: for documents (CCCD, GPLX, passport)
+
+---
+
+## NAMING CONVENTION (STRICT)
+
+1. Table names:
+
+* PascalCase
+* Example: HopDong, NhanVien, KhachHang
+
+2. Column names:
+
+* snake_case BUT KEEP ORIGINAL FORMAT
+* Examples:
+  id_khach
+  id_nhanvien (NOT id_nhan_vien)
+  id_hopdong (NOT id_hop_dong)
+  id_ctdonthue
+  id_nguoilai
+
+3. Rules:
+
+* No Vietnamese accents
+* DO NOT rename fields
+* DO NOT change naming style
+* DO NOT add underscores
+
+---
+
+## FULL DATABASE (23 TABLES - MUST NOT MISS ANY)
+
+1. KhachHang
+
+2. NhanVien
+
+3. TaiKhoan
+
+4. Xe
+
+5. HinhAnhXe
+
+6. PhuKien
+
+7. GioHang
+
+8. ChiTietGioHang
+
+9. DonThue
+
+10. ChiTietDonThue
+
+11. NguoiLai
+
+12. GiayTo
+
+13. HopDong
+
+14. HoaDon
+
+15. BaoTri
+
+16. DuLieuXe
+
+17. CongViec
+
+18. Ticket
+
+19. PhanHoiTicket
+
+20. TinNhan
+
+21. DanhGia
+
+22. KhuyenMai
+
+23. PhanKhuc
+
+---
+
+## RELATIONSHIPS (FOLLOW EXACT ERD)
+
+* KhachHang 1-1 TaiKhoan
+
+* NhanVien 1-1 TaiKhoan
+
+* KhachHang 1-N DonThue
+
+* DonThue 1-1 HopDong
+
+* HopDong 1-N HoaDon
+
+* DonThue 1-N ChiTietDonThue
+
+* Xe 1-N ChiTietDonThue
+
+* NguoiLai 1-N ChiTietDonThue
+  → DonThue - Xe = N-N
+
+* KhachHang 1-1 GioHang
+
+* GioHang 1-N ChiTietGioHang
+
+* Xe 1-N ChiTietGioHang
+
+* Xe 1-N HinhAnhXe
+
+* Xe 1-N PhuKien
+
+* Xe 1-N BaoTri
+
+* Xe 1-N DuLieuXe
+
+* NhanVien 1-N CongViec
+
+* BaoTri 1-N CongViec (nullable)
+
+* DonThue 1-N CongViec (nullable)
+
+* KhachHang 1-N Ticket
+
+* Ticket 1-N PhanHoiTicket
+
+* KhachHang 1-N DanhGia
+
+* DonThue 1-1 DanhGia
+
+* NguoiLai 1-N GiayTo
+
+---
+
+## SYSTEM OVERVIEW
+
+Actors:
+
+1. KhachHang
+2. NhanVien / Chu cua hang
+3. System
+
+Core features:
+
+* Authentication
+* Bike browsing & filtering
+* Rental booking
+* Contract signing (OTP)
+* Deposit handling
+* Rental lifecycle management
+* Incident handling (bike replacement)
+* Maintenance management
+* Customer support (ticket + chat)
+* Reviews & feedback
+
+---
+
+## MAIN WORKFLOW (STRICT)
+
+1. Guest:
+
+* Search / filter / view xe
+
+2. Must login/register before booking
+
+3. Booking:
+
+* Select xe
+* Choose time
+* Enter info
+* Upload giấy tờ
+* System calculates tong_tien_du_kien
+* Apply khuyen mai (optional)
+* Create DonThue
+
+4. Staff:
+
+* Check giấy tờ
+* Invalid → yêu cầu upload lại
+* Valid → duyệt đơn
+
+5. Contract:
+
+* Create HopDong
+* Sign with OTP
+* If not signed within 24h → auto cancel
+
+6. Deposit:
+
+* Online OR offline
+
+7. Rental:
+
+* Xe → dang_su_dung khi giao xe
+
+8. Return:
+
+* Check xe
+* Calculate cost
+* Deduct deposit
+* Refund or charge extra
+
+9. Special:
+
+* Incident → đổi xe
+* Extension → check availability
+
+---
+
+## STATUS LOGIC (ALL VIETNAMESE)
+
+Xe.trang_thai:
+
+* san_sang
+* da_dat
+* dang_su_dung
+* dang_bao_tri
+* ngung_hoat_dong
+
+DonThue.trang_thai:
+
+* cho_xac_nhan
+* da_xac_nhan
+* cho_ky_hop_dong
+* cho_nhan_xe
+* dang_thue
+* tra_xe
+* hoan_tat
+* huy
+
+HopDong.trang_thai:
+
+* chua_ky
+* da_ky
+* da_hoan_thanh
+
+HoaDon.trang_thai:
+
+* nhap
+* cho_thanh_toan
+* da_thanh_toan
+
+BaoTri.trang_thai:
+
+* cho_xu_ly
+* dang_bao_tri
+* hoan_thanh
+* huy
+
+Ticket.trang_thai:
+
+* cho_tiep_nhan
+* da_tiep_nhan
+* dang_xu_ly
+* da_xu_ly
+* da_dong
+
+---
+
+## IMPORTANT SYSTEM RULES
+
+* Must prevent double booking (time overlap)
+* Must validate giấy tờ trước khi duyệt
+* Must auto cancel nếu không ký hợp đồng trong 24h
+* Must update trạng thái xe đúng vòng đời
+
+---
+
+## YOUR TASK
+
+Step 1:
+Design FULL database schema (Prisma)
+
+Step 2:
+WAIT for confirmation
+
+Step 3:
+Build backend APIs:
+
+* Auth
+* Xe
+* DonThue
+* HopDong
+* HoaDon
+* Ticket
+
+Step 4:
+Build frontend:
+
+* Homepage
+* Bike listing
+* Bike detail
+* Booking page
+* Dashboard
+
+Step 5:
+Implement:
+
+* File upload
+* OTP verification
+* Status transitions
+
+Ensure:
+
+* Clean code
+* Modular structure
+* Scalable architecture
+
+---
+
+## EXECUTION RULE
+
+Only generate step-by-step output.
+Do NOT generate everything at once.
+Wait for my confirmation before next step.
+
+Start with Step 1: Database schema.

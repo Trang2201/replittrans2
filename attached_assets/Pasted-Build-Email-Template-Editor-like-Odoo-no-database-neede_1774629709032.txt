@@ -1,0 +1,137 @@
+Build Email Template Editor like Odoo (no database needed)
+
+IMPORTANT:
+- Do NOT explain
+- Write actual working code
+- Use existing data (KHACH_HANG, DON_THUE)
+- Do NOT create new tables
+
+=====================================
+1. EMAIL TEMPLATE UI
+=====================================
+
+Create modal "Soạn email"
+
+Fields:
+
+- Tiêu đề
+- Nội dung (rich textarea)
+
+-------------------------------------
+
+EDITOR BEHAVIOR:
+
+When user types "/":
+
+→ show dropdown list of available fields
+
+-------------------------------------
+
+FIELD LIST:
+
+From KHACH_HANG:
+
+- ten_khach
+- sdt
+- email
+- gioi_tinh
+- quoc_tich
+- dia_chi
+
+From DON_THUE:
+
+- tong_tien
+- so_don
+
+-------------------------------------
+
+SEARCH:
+
+User can type to filter fields
+
+-------------------------------------
+
+INSERT:
+
+When click field:
+
+→ insert into text:
+
+{{ten_khach}}
+
+=====================================
+2. TEMPLATE ENGINE
+=====================================
+
+When sending email:
+
+Replace variables:
+
+{{ten_khach}} → customer.ten
+{{tong_tien}} → sum from DON_THUE
+{{so_don}} → count orders
+
+-------------------------------------
+
+Implement function:
+
+renderTemplate(template, customerData)
+
+=====================================
+3. PREVIEW FEATURE
+=====================================
+
+Add button: "Xem trước"
+
+-------------------------------------
+
+When click:
+
+- pick 1 sample customer
+- render template
+- show preview modal
+
+=====================================
+4. SEND EMAIL TO SEGMENT
+=====================================
+
+Add button: "Gửi cho phân khúc"
+
+-------------------------------------
+
+Flow:
+
+- get customers in segment
+- loop each customer
+- render template
+- send email
+
+=====================================
+5. UI ENHANCEMENT (IMPORTANT)
+=====================================
+
+Dropdown must:
+
+- appear near cursor
+- keyboard navigation (up/down)
+- click to select
+
+-------------------------------------
+
+Highlight variables in editor
+
+Example:
+
+{{ten_khach}} → colored
+
+=====================================
+6. EXAMPLE TEMPLATE
+=====================================
+
+Default content:
+
+"Chúc mừng {{ten_khach}} đã nhận được ưu đãi giảm 10%..."
+
+=====================================
+FINAL:
+Working email template system like Odoo

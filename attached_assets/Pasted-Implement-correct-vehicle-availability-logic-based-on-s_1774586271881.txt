@@ -1,0 +1,132 @@
+Implement correct vehicle availability logic based on selected rental time.
+
+=====================================
+
+1. DEFAULT STATE (NO DATE SELECTED)
+   =====================================
+
+When user has NOT selected:
+
+* ngay_thue
+* ngay_tra
+
+---
+
+ALL vehicles must be:
+
+→ visible
+→ selectable
+→ NOT disabled
+
+---
+
+DO NOT filter or hide vehicles at this stage
+
+=====================================
+2. WHEN USER SELECTS DATE RANGE
+===============================
+
+Only AFTER user selects BOTH:
+
+* ngay_thue
+* ngay_tra
+
+→ Start checking availability
+
+=====================================
+3. AVAILABILITY LOGIC (IMPORTANT)
+=================================
+
+For each vehicle:
+
+Check existing bookings in ChiTietDonThue:
+
+---
+
+Condition for conflict:
+
+new_start < existing_end
+AND new_end > existing_start
+
+---
+
+IF conflict exists:
+→ mark vehicle as:
+
+* disabled
+* show label: "Đã được đặt"
+
+---
+
+IF no conflict:
+→ vehicle is selectable
+
+=====================================
+4. UI BEHAVIOR
+==============
+
+Before selecting date:
+
+* All vehicles normal
+
+After selecting date:
+
+* Available vehicles → normal
+* Booked vehicles → gray + disabled
+
+---
+
+Optional:
+
+* Tooltip: "Xe đã được đặt trong thời gian này"
+
+=====================================
+5. BACKEND QUERY
+================
+
+When checking availability:
+
+SELECT *
+FROM ChiTietDonThue
+WHERE id_xe = ?
+AND (
+ngay_thue < :selected_ngay_tra
+AND ngay_tra > :selected_ngay_thue
+)
+
+---
+
+If result exists → conflict
+
+=====================================
+6. FRONTEND FLOW
+================
+
+* On change ngay_thue or ngay_tra:
+  → call API check availability
+
+* Update vehicle list dynamically
+
+=====================================
+7. VALIDATION WHEN SUBMIT
+=========================
+
+Before creating order:
+
+→ MUST re-check availability
+
+IF conflict:
+→ reject with message:
+"Xe đã được đặt trong khoảng thời gian này"
+
+=====================================
+8. FINAL RESULT
+===============
+
+* User can browse all xe freely initially ✔
+* Only blocked when time overlaps ✔
+* No overbooking ✔
+
+=====================================
+START IMPLEMENTING NOW
+======================

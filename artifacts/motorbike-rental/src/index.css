@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Inter', sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+}
+
+:root {
+  /* Light mode — Warm Earthy Tones */
+  --background: 35 30% 98%;
+  --foreground: 20 30% 15%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 20 30% 15%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 20 30% 15%;
+
+  --primary: 62 97% 47%;         /* #f2f600 yellow */
+  --primary-foreground: 0 0% 0%; /* black text on yellow */
+
+  --secondary: 35 25% 90%;
+  --secondary-foreground: 20 30% 20%;
+
+  --muted: 35 20% 92%;
+  --muted-foreground: 25 15% 45%;
+
+  --accent: 62 97% 47%;
+  --accent-foreground: 0 0% 0%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 30 15% 85%;
+  --input: 30 15% 85%;
+  --ring: 62 97% 47%;
+
+  --radius: 0.75rem;
+}
+
+.dark {
+  /* Dark mode */
+  --background: 0 0% 7%;         /* #111 */
+  --foreground: 0 0% 100%;       /* white */
+
+  --card: 0 0% 10%;              /* #1a1a1a */
+  --card-foreground: 0 0% 100%;
+
+  --popover: 0 0% 10%;
+  --popover-foreground: 0 0% 100%;
+
+  --primary: 62 97% 47%;         /* #f2f600 yellow */
+  --primary-foreground: 0 0% 0%; /* black text on yellow */
+
+  --secondary: 0 0% 15%;
+  --secondary-foreground: 0 0% 90%;
+
+  --muted: 0 0% 13%;
+  --muted-foreground: 0 0% 60%;
+
+  --accent: 62 97% 47%;
+  --accent-foreground: 0 0% 0%;
+
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 0 0% 18%;
+  --input: 0 0% 18%;
+  --ring: 62 97% 47%;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/20 selection:text-primary;
+    font-family: 'Inter', sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+    @apply font-semibold tracking-tight text-foreground leading-tight;
+  }
+}
+
+@layer utilities {
+  .glass-nav {
+    @apply bg-background/80 backdrop-blur-lg border-b border-border/50 supports-[backdrop-filter]:bg-background/60;
+  }
+  
+  .text-balance {
+    text-wrap: balance;
+  }
+}

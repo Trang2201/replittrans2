@@ -1,0 +1,224 @@
+Redesign "Create Order" flow from popup → full page form with complete business logic.
+
+=====================================
+
+1. CHANGE UI: POPUP → FULL PAGE
+   =====================================
+
+Replace modal "Tạo đơn thuê" with a full page:
+
+Route:
+→ /admin/don-thue/tao-moi
+
+Layout:
+
+* Left: Form nhập dữ liệu
+* Right: Summary (tổng tiền + tiền cọc)
+
+---
+
+=====================================
+2. CUSTOMER SECTION (IMPORTANT)
+===============================
+
+Section: "Thông tin khách hàng"
+
+Features:
+
+1. Select existing customer:
+
+* Dropdown search (by name / phone)
+
+2. OR create new customer:
+
+* Input fields:
+
+  * Họ tên
+  * SĐT
+  * Địa chỉ
+
+---
+
+Behavior:
+
+IF user selects existing:
+→ use id_khach
+
+IF user inputs new:
+→ INSERT INTO KhachHang
+→ then use id_khach vừa tạo
+
+---
+
+=====================================
+3. VEHICLE + RENT INFO
+======================
+
+Section: "Thông tin thuê xe"
+
+Fields:
+
+* Chọn xe (dropdown)
+* Ngày thuê (datetime picker)
+* Ngày trả (datetime picker)
+* Nơi nhận xe
+* Nơi trả xe
+
+---
+
+=====================================
+4. CALENDAR AVAILABILITY (VERY IMPORTANT)
+=========================================
+
+When selecting xe:
+
+* Load all existing bookings of that xe
+
+* Display calendar UI:
+
+  * Available → normal
+  * Booked → RED (disabled)
+
+---
+
+Logic:
+
+IF selected time overlaps existing booking:
+→ disable selection
+→ show warning: "Xe đã được đặt trong thời gian này"
+
+---
+
+=====================================
+5. ACCESSORIES (PHỤ KIỆN)
+=========================
+
+* List phụ kiện (checkbox)
+* Each item has price
+
+---
+
+=====================================
+6. DRIVER INFO + DOCUMENT UPLOAD
+================================
+
+Section: "Thông tin người lái"
+
+Fields:
+
+* Họ tên người lái
+* SĐT
+
+---
+
+Upload files:
+
+* CCCD mặt trước
+* CCCD mặt sau
+* Hộ chiếu (optional)
+* Bằng lái xe (optional)
+
+---
+
+Implementation:
+
+* Upload to storage (cloudinary / imgbb / local)
+* Save URL into database
+
+---
+
+=====================================
+7. PRICE CALCULATION
+====================
+
+Auto calculate:
+
+* Rental price:
+  IF > 8h → 1 ngày
+  IF <= 8h → 0.5 ngày
+
+---
+
+Total =
+
+(giá xe * số ngày)
+
+* phụ kiện
+
+---
+
+Deposit:
+
+* Fixed: 1,000,000
+
+---
+
+=====================================
+8. SUMMARY PANEL (RIGHT SIDE)
+=============================
+
+Display:
+
+* Xe
+* Thời gian thuê
+* Giá thuê
+* Phụ kiện
+* Tổng tiền
+* Tiền cọc
+
+---
+
+=====================================
+9. DATABASE INSERT FLOW
+=======================
+
+On submit:
+
+STEP 1: Create or get id_khach
+
+STEP 2: Insert DonThue:
+
+* id_khach
+* trang_thai = "cho_xac_nhan"
+* tien_coc = 1000000
+
+STEP 3: Insert ChiTietDonThue:
+
+* id_don
+* id_xe
+* ngay_thue
+* ngay_tra
+* noi_nhan_xe
+* noi_tra_xe
+* gia_thue
+
+STEP 4: Insert phụ kiện (if any)
+
+STEP 5: Insert giấy tờ (file URLs)
+
+---
+
+=====================================
+10. VALIDATION
+==============
+
+* Must chọn xe
+* Must chọn thời gian hợp lệ
+* Must có khách hàng
+* Must không trùng lịch
+
+---
+
+=====================================
+11. UX IMPROVEMENTS
+===================
+
+* Loading state khi submit
+* Toast success: "Tạo đơn thành công"
+* Redirect → /admin/don-thue
+
+---
+
+=====================================
+START IMPLEMENTING NOW
+======================

@@ -1,0 +1,280 @@
+Build Rental Contract, Document, and Invoice System
+
+IMPORTANT:
+- Do NOT explain
+- Write real working code
+- Follow business logic strictly
+- Use existing tables and create new ones if needed
+
+=====================================
+1. DOCUMENT (GIẤY TỜ) MODULE
+=====================================
+
+Add status for documents:
+
+- cho_duyet
+- hop_le
+- khong_hop_le
+
+-------------------------------------
+
+ACTIONS:
+
+Approve:
+→ update status = hop_le
+
+Reject:
+→ update status = khong_hop_le
+
+-------------------------------------
+
+WHEN REJECT:
+
+- Send notification to customer:
+  "Tài liệu không hợp lệ, vui lòng upload lại"
+
+- Provide link:
+  /orders/:id/upload-documents
+
+=====================================
+2. CONTRACT MODULE (HỢP ĐỒNG)
+=====================================
+
+DATABASE UPDATE:
+
+Add table HOP_DONG:
+
+- id_hop_dong
+- id_don
+- id_khach
+- id_xe
+- ngay_tao (DEFAULT NOW)
+- ngay_thue
+- ngay_tra
+- tong_tien_du_kien
+- tien_coc
+- trang_thai (draft, active, completed)
+
+-------------------------------------
+
+AUTO CREATE CONTRACT:
+
+When order is approved:
+
+→ auto create HOP_DONG
+
+-------------------------------------
+
+CONTRACT LIST PAGE:
+
+Columns:
+
+- STT
+- Mã hợp đồng: HDD00001
+- Tên khách
+- Tên xe
+- Ngày tạo
+
+-------------------------------------
+
+FORMAT:
+
+"HDD" + id_hop_dong.padStart(5, "0")
+
+-------------------------------------
+
+CLICK CONTRACT:
+
+→ open contract detail page
+
+=====================================
+3. CONTRACT DETAIL PAGE
+=====================================
+
+Display:
+
+- Tên khách
+- Ngày thuê
+- Ngày trả
+- Tên xe
+- Tổng tiền
+- Tiền cọc
+
+-------------------------------------
+
+2 TABS:
+
+- Hóa đơn
+- Checklist
+
+=====================================
+4. INVOICE TAB
+=====================================
+
+Show all invoices of contract
+
+Columns:
+
+- Mã hóa đơn (P00001)
+- Số tiền
+- Trạng thái
+
+-------------------------------------
+
+FORMAT:
+
+"P" + id_invoice.padStart(5, "0")
+
+-------------------------------------
+
+CLICK:
+
+→ open invoice popup
+
+=====================================
+5. CHECKLIST TAB
+=====================================
+
+Display accessories selected:
+
+Fields:
+
+- Tên phụ kiện
+- Checkbox (checked / not)
+- Missing cost
+- Damage cost
+
+-------------------------------------
+
+ALSO ADD:
+
+- Damage cost for vehicle
+
+-------------------------------------
+
+EXTRA COST:
+
+- Late return fee
+- Extension fee
+
+-------------------------------------
+
+LATE RETURN LOGIC:
+
+If return late:
+
+- <= 8 hours → 0.5 day
+- > 8 hours → 1 day
+
+-------------------------------------
+
+CALCULATE TOTAL:
+
+total =
+
++ accessory missing cost
++ accessory damage cost
++ vehicle damage
++ late fee
++ extension fee
+
+-------------------------------------
+
+SHOW TOTAL at bottom
+
+=====================================
+6. PAYMENT LOGIC
+=====================================
+
+Button: "Tính tiền"
+
+-------------------------------------
+
+CASE 1:
+
+total < tien_coc
+
+→ refund = tien_coc - total
+
+→ create invoice (refund)
+
+-------------------------------------
+
+CASE 2:
+
+total > tien_coc
+
+→ need payment = total - tien_coc
+
+→ create invoice (payment)
+
+→ notify customer:
+"Vui lòng thanh toán phần còn lại"
+
+-------------------------------------
+
+PAYMENT METHOD:
+
+- online
+- offline
+
+-------------------------------------
+
+WHEN ALL INVOICES = PAID:
+
+→ update contract status = completed
+
+=====================================
+7. INVOICE MODULE
+=====================================
+
+DATABASE:
+
+Create HOA_DON:
+
+- id_invoice
+- id_hop_dong
+- so_tien
+- loai (deposit, payment, refund)
+- trang_thai (pending, paid)
+- ngay_tao
+
+-------------------------------------
+
+AUTO CREATE:
+
+When contract signed:
+
+→ create deposit invoice
+
+-------------------------------------
+
+CLICK INVOICE:
+
+→ open popup
+
+=====================================
+8. INVOICE POPUP
+=====================================
+
+Display:
+
+- Mã hóa đơn
+- Số tiền
+- Loại
+- Trạng thái
+- Ngày tạo
+
+-------------------------------------
+
+BUTTON:
+
+- Thanh toán
+
+-------------------------------------
+
+UPDATE status → paid
+
+=====================================
+FINAL GOAL:
+Full rental lifecycle system like Odoo

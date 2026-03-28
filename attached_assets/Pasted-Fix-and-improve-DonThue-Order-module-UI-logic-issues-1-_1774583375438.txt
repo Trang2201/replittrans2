@@ -1,0 +1,182 @@
+Fix and improve DonThue (Order) module UI + logic issues.
+
+---
+
+1. DATE FILTER UI (IMPORTANT)
+
+---
+
+Replace current date picker with:
+
+* Left panel:
+
+  * "Chọn nhanh":
+
+    * Hôm nay
+    * Hôm qua
+    * Tuần này
+    * Tháng này
+    * Tháng trước
+    * Năm nay
+    * Năm trước
+
+* Right panel:
+
+  * Calendar view (2 months side by side)
+
+* Bottom:
+
+  * Button: "Đóng"
+  * Button: "Xác nhận"
+
+---
+
+Behavior:
+
+* Selecting quick option auto fills date range
+* Selecting on calendar allows range selection
+* Apply filter after clicking "Xác nhận"
+
+---
+
+2. DROPDOWN DISPLAY CLEANUP
+
+---
+
+In Create Order modal:
+
+* Customer dropdown:
+  ❌ Current: Nguyen Van Test (0905000001)
+  ✅ Fix: Nguyen Van Test
+
+* Vehicle dropdown:
+  ❌ Current: Honda Vision 2023 (43A-22222) – 180.000đ/ngày
+  ✅ Fix: Honda Vision 2023
+
+---
+
+Backend:
+
+* Still keep full data (phone, price...)
+* Only change UI display
+
+---
+
+3. BACK BUTTON FIX
+
+---
+
+In Order Detail page:
+
+* "Quay lại" button must:
+  → navigate to /don-thue
+
+NOT homepage
+
+---
+
+4. CREATE ORDER NOT SAVING (CRITICAL BUG)
+
+---
+
+Fix create order flow:
+
+On submit:
+
+* Insert into DonThue:
+
+  * id_khach
+  * ngay_thue
+  * ngay_tra
+  * noi_nhan_xe
+  * noi_tra_xe
+  * trang_thai = "cho_xac_nhan"
+  * tien_coc = 1000000
+
+* Insert into ChiTietDonThue:
+
+  * id_don
+  * id_xe
+  * gia_thue
+
+---
+
+After save:
+
+* Redirect OR reload list
+* Order must appear immediately
+
+---
+
+Also ensure:
+
+* Data is committed to database
+* No silent failure
+
+---
+
+5. INCONSISTENT TIEN COC (IMPORTANT)
+
+---
+
+Problem:
+
+* Same status but different tien_coc
+
+Fix:
+
+* Default:
+  tien_coc = 1000000
+
+* Apply rule:
+  IF order is created → always set tien_coc = 1000000
+
+* Do NOT allow null or 0 unless explicitly set
+
+---
+
+Also:
+
+* When displaying:
+  If null → auto fallback = 1000000
+
+---
+
+6. ORDER DETAIL DATA MISSING
+
+---
+
+Fix detail page query:
+
+Ensure JOIN:
+
+* DonThue
+* ChiTietDonThue
+* Xe
+* KhachHang
+
+---
+
+Display correctly:
+
+* Ten xe
+* Thoi gian
+* Dia diem
+* Gia
+* Tong tien
+
+---
+
+7. FINAL CHECK
+
+---
+
+* Creating order must:
+  ✔ save to DB
+  ✔ show in list
+  ✔ show full detail
+  ✔ consistent tien_coc
+
+---
+
+## START FIXING ALL ABOVE

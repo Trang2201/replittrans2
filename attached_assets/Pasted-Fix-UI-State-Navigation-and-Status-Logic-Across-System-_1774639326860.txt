@@ -1,0 +1,176 @@
+Fix UI, State, Navigation, and Status Logic Across System
+
+IMPORTANT:
+- Do NOT explain
+- Fix existing code
+- Follow EXACT requirements
+- Keep sidebar ALWAYS visible
+
+=====================================
+1. FIX ORDER STATUS UI
+=====================================
+
+In Customer Order page:
+
+- Replace raw text status (cho_xac_nhan, da_xac_nhan, etc.)
+- Use badge UI:
+
+Example:
+- cho_xac_nhan → yellow badge "Chờ xác nhận"
+- da_xac_nhan → blue badge "Đã xác nhận"
+- dang_thue → blue badge
+- hoan_thanh → green badge
+- huy → red badge
+
+Do NOT display raw text
+
+=====================================
+2. DISABLE CANCEL ORDER
+=====================================
+
+Rules:
+
+IF contract status = da_ky
+→ disable cancel button
+
+IF order status = cho_nhan_xe
+→ hide cancel button
+
+Apply for:
+- Customer UI
+- Admin UI
+
+=====================================
+3. REMOVE CONTRACT & INVOICE TAB FROM ORDER DETAIL
+=====================================
+
+In Admin Order Detail page:
+
+- Remove:
+  - Tab "Hợp đồng"
+  - Tab "Hóa đơn"
+
+=====================================
+4. FIX SIDEBAR (GLOBAL LAYOUT)
+=====================================
+
+- Sidebar MUST appear on ALL pages:
+  - Order detail
+  - Contract detail
+  - Invoice detail
+
+-------------------------------------
+
+Ensure:
+
+- Wrap ALL pages in Layout component
+- Sidebar is NOT removed when navigating
+
+=====================================
+5. CONTRACT DETAIL → LINK TO ORDER
+=====================================
+
+In Contract Detail page:
+
+- Show:
+  Mã đơn thuê (DH00001)
+
+- When click:
+  → navigate to:
+  /admin/orders/:id_don
+
+=====================================
+6. FIX CONTRACT STATUS ENUM
+=====================================
+
+Allowed values ONLY:
+
+- chua_ky (Chờ ký)
+- da_ky (Đã ký)
+- da_hoan_thanh (Đã hoàn thành)
+
+-------------------------------------
+
+REMOVE:
+- da_dat_coc (INVALID)
+
+-------------------------------------
+
+Update ALL UI + backend to use correct enum
+
+=====================================
+7. CONTRACT → INVOICE NAVIGATION
+=====================================
+
+In Contract Detail page:
+
+- When click invoice code OR "Xem chi tiết"
+
+→ navigate to:
+
+/admin/invoices/:id_invoice
+
+(NOT popup)
+
+=====================================
+8. INVOICE MODULE NAVIGATION
+=====================================
+
+In Invoice List:
+
+- Click invoice code OR button
+
+→ navigate to:
+
+/admin/invoices/:id_invoice
+
+-------------------------------------
+
+Create Invoice Detail page:
+
+Display ALL fields:
+- mã hóa đơn
+- số tiền
+- loại
+- trạng thái
+- ngày tạo
+- liên kết hợp đồng
+
+=====================================
+9. STATUS DROPDOWN (ALL MODULES)
+=====================================
+
+For ALL tables:
+
+- Orders
+- Contracts
+- Invoices
+
+-------------------------------------
+
+Replace status text with DROPDOWN
+
+-------------------------------------
+
+User can manually change status:
+
+Example:
+
+<select>
+  <option>Chờ ký</option>
+  <option>Đã ký</option>
+  <option>Đã hoàn thành</option>
+</select>
+
+-------------------------------------
+
+On change:
+
+→ call API update status
+
+=====================================
+FINAL:
+- UI clean (no raw text)
+- Navigation correct (no popup where not needed)
+- Sidebar always visible
+- Status consistent and editable

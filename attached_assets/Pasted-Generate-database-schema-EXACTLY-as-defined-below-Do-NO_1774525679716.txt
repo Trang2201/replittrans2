@@ -1,0 +1,369 @@
+Generate database schema EXACTLY as defined below. Do NOT modify, do NOT add extra fields.
+
+---
+
+## STRICT RULES
+
+* Use EXACT field names
+* Do NOT rename anything
+* Do NOT add extra columns
+* All status fields MUST use ENUM with exact values provided
+* All foreign keys must match exactly
+
+---
+
+1. KhachHang
+
+---
+
+id_khach (PK)
+id_phankhuc (FK)
+ten
+sdt
+email
+gioi_tinh
+quoc_tich
+dia_chi
+
+---
+
+2. NhanVien
+
+---
+
+id_nhanvien (PK)
+ten
+sdt
+email
+
+---
+
+3. TaiKhoan
+
+---
+
+id_taikhoan (PK)
+ten_tai_khoan (unique)
+mat_khau
+vai_tro ENUM ('khach', 'nhanvien', 'admin')
+id_khach (FK, nullable)
+id_nhanvien (FK, nullable)
+trang_thai ENUM ('active', 'inactive')
+
+---
+
+4. Xe
+
+---
+
+id_xe (PK)
+ten_xe
+hang_xe
+loai_xe
+bien_so
+gia_thue
+mo_ta
+giay_to_xe
+trang_thai ENUM (
+'san_sang',
+'da_dat',
+'dang_su_dung',
+'dang_bao_tri',
+'ngung_hoat_dong'
+)
+hien_thi BOOLEAN
+
+---
+
+5. HinhAnhXe
+
+---
+
+id_anh (PK)
+id_xe (FK)
+url
+thu_tu
+la_anh_chinh BOOLEAN
+
+---
+
+6. PhuKien
+
+---
+
+id_phukien (PK)
+id_xe (FK)
+ten_phu_kien
+trang_thai
+tinh_trang
+
+---
+
+7. GioHang
+
+---
+
+id_giohang (PK)
+id_khach (FK)
+
+---
+
+8. ChiTietGioHang
+
+---
+
+id_ctgiohang (PK)
+id_giohang (FK)
+id_xe (FK)
+ngay_thue
+ngay_tra
+
+---
+
+9. DonThue
+
+---
+
+id_don (PK)
+id_khach (FK)
+ngay_dat
+han_ky_hop_dong
+tong_tien_du_kien
+tien_coc
+trang_thai ENUM (
+'cho_xac_nhan',
+'da_xac_nhan',
+'cho_ky_hop_dong',
+'cho_nhan_xe',
+'dang_thue',
+'huy',
+'hoan_tat'
+)
+
+---
+
+10. NguoiLai
+
+---
+
+id_nguoilai (PK)
+id_khach (FK)
+ten
+
+---
+
+11. GiayTo
+
+---
+
+id_giayto (PK)
+id_nguoilai (FK)
+loai_giay_to
+file_anh
+trang_thai ENUM (
+'cho_duyet',
+'hop_le',
+'khong_hop_le'
+)
+ghi_chu
+thoi_gian_cap_nhat
+
+---
+
+12. ChiTietDonThue
+
+---
+
+id_ctdonthue (PK)
+id_don (FK)
+id_xe (FK)
+id_nguoilai (FK)
+gia_thue
+ngay_thue
+ngay_tra
+noi_nhan_xe
+noi_tra_xe
+
+---
+
+13. HopDong
+
+---
+
+id_hopdong (PK)
+id_don (FK)
+trang_thai ENUM (
+'chua_ky',
+'da_ky',
+'da_hoan_thanh'
+)
+
+---
+
+14. HoaDon
+
+---
+
+id_hoadon (PK)
+id_hopdong (FK)
+so_tien
+loai_thanh_toan
+thoi_gian
+trang_thai ENUM (
+'nhap',
+'cho_thanh_toan',
+'da_thanh_toan'
+)
+
+---
+
+15. BaoTri
+
+---
+
+id_baotri (PK)
+id_xe (FK)
+loai_bao_tri
+ngay_bat_dau
+mo_ta
+hinh_anh
+trang_thai ENUM (
+'cho_xu_ly',
+'dang_bao_tri',
+'hoan_thanh',
+'huy'
+)
+
+---
+
+16. DuLieuXe
+
+---
+
+id_dulieu (PK)
+id_xe (FK)
+id_don (FK)
+km_ban_dau
+km_ket_thuc
+tong_quang_duong
+muc_nhien_lieu
+thoi_gian_tao
+
+---
+
+17. CongViec
+
+---
+
+id_congviec (PK)
+id_nhanvien (FK)
+id_baotri (FK)
+id_don (FK)
+loai
+mo_ta
+ngay_bat_dau
+ngay_ket_thuc_du_kien
+trang_thai ENUM (
+'chua_bat_dau',
+'dang_thuc_hien',
+'hoan_thanh',
+'qua_han',
+'huy'
+)
+
+---
+
+18. Ticket
+
+---
+
+id_ticket (PK)
+id_khach (FK)
+tieu_de
+noi_dung
+hinh_anh
+do_uu_tien
+thoi_gian_tao
+thoi_gian_cap_nhat
+trang_thai ENUM (
+'cho_tiep_nhan',
+'da_tiep_nhan',
+'dang_xu_ly',
+'da_xu_ly',
+'da_dong'
+)
+
+---
+
+19. PhanHoiTicket
+
+---
+
+id_phanhoi (PK)
+id_ticket (FK)
+id_khach (FK)
+id_nhanvien (FK)
+nguoi_gui
+noi_dung
+thoi_gian_gui
+
+---
+
+20. TinNhan
+
+---
+
+id_chat (PK)
+id_khach (FK)
+id_nhanvien (FK)
+noi_dung
+thoi_gian_gui
+
+---
+
+21. DanhGia
+
+---
+
+id_danhgia (PK)
+id_khach (FK)
+id_don (FK)
+so_sao
+noi_dung
+hinh_anh
+thoi_gian_tao
+phan_hoi
+id_nhanvien
+thoi_gian_phan_hoi
+
+---
+
+22. KhuyenMai
+
+---
+
+id_khuyenmai (PK)
+ten_ma
+gia_tri
+mo_ta
+ngay_ap_dung
+ngay_ket_thuc
+
+---
+
+23. PhanKhuc
+
+---
+
+id_phankhuc (PK)
+ten
+mo_ta
+min_so_lan_thue
+min_tong_tien
+
+---
+
+## FINAL INSTRUCTION
+
+Generate Prisma schema ONLY.
+If you add any extra field or modify naming → output is WRONG.

@@ -1,0 +1,204 @@
+Redesign and enhance DonThue (Order Management) module to match a professional SaaS interface.
+
+---
+
+1. ORDER LIST (DON THUE PAGE)
+
+---
+
+Display table with columns:
+
+* STT (auto index)
+* Ma don (format: DH00001, DH00002...)
+* Xe (ten_xe)
+* Khach (ten khach)
+* So dien thoai
+* Ngay dat (datetime)
+* Tong tien du kien
+* Tien coc (fixed = 1000000)
+* Trang thai (dropdown selectable)
+* Thao tac (Duyet, Huy)
+
+---
+
+## ORDER CODE FORMAT
+
+* Do NOT use raw ID
+* Generate code:
+
+DH + zero padded number
+
+Example:
+DH00001
+DH00002
+
+---
+
+2. STATUS DROPDOWN
+
+---
+
+* In Trang thai column:
+
+  * Use dropdown
+
+Values:
+
+* cho_xac_nhan
+* da_xac_nhan
+* cho_ky_hop_dong
+* dang_chuan_bi
+* dang_thue
+* hoan_thanh
+* huy
+
+---
+
+## BEHAVIOR
+
+* Changing status:
+  → update database immediately
+  → log history
+
+---
+
+3. CLICK ORDER → DETAIL PAGE
+
+---
+
+When clicking "Ma don":
+
+Navigate to Order Detail page
+
+---
+
+4. ORDER DETAIL PAGE STRUCTURE
+
+---
+
+Tabs:
+
+1. Thong tin
+2. Khach hang
+3. Lich su
+
+---
+
+## TAB 1: THONG TIN
+
+Display:
+
+* Thong tin xe
+* Thoi gian thue
+* Dia diem nhan/tra
+* Tong tien
+* Trang thai
+
+---
+
+## TAB 2: KHACH HANG
+
+Display:
+
+* Ten
+* So dien thoai
+* Email
+* Dia chi
+
+---
+
+## TAB 3: LICH SU
+
+Display timeline:
+
+* Tao don
+* Cap nhat trang thai
+* Chinh sua thong tin
+
+---
+
+## FORMAT:
+
+* Show time
+* Show nguoi thuc hien
+* Show noi dung thay doi
+
+---
+
+5. SEARCH + FILTER
+
+---
+
+Add:
+
+* Search input:
+
+  * search by:
+
+    * so dien thoai
+    * ma don
+
+---
+
+* Date filter:
+
+  * select range
+  * filter by ngay_dat
+
+---
+
+6. EXPORT EXCEL
+
+---
+
+* Add button: "Xuat Excel"
+
+* Export:
+
+  * full order list
+  * correct columns
+
+---
+
+7. CREATE ORDER BUTTON
+
+---
+
+* Add button: "Tao moi"
+
+* Open form:
+
+  * select xe
+  * select khach
+  * thoi gian
+  * dia diem
+
+---
+
+8. HISTORY LOGGING (IMPORTANT)
+
+---
+
+Every action must be logged:
+
+* Tao don
+* Duyet don
+* Huy don
+* Update trang thai
+
+---
+
+9. IMPORTANT
+
+---
+
+* Must match UI style in reference images
+* Clean layout
+* No broken components
+* Fully connected to database
+
+---
+
+## START
+
+Build Order List first, then Order Detail page, then add search/filter.

@@ -1,0 +1,53 @@
+import { Router, type IRouter } from "express";
+import express from "express";
+import path from "path";
+import healthRouter from "./health.js";
+import authRouter from "./auth.js";
+import xeRouter from "./xe.js";
+import donThueRouter from "./donthue.js";
+import hopDongRouter from "./hopdong.js";
+import hoaDonRouter from "./hoadon.js";
+import ticketRouter from "./ticket.js";
+import baoTriRouter from "./baotri.js";
+import khuyenMaiRouter from "./khuyenmai.js";
+import danhGiaRouter from "./danhgia.js";
+import gioHangRouter from "./giohang.js";
+import dashboardRouter from "./dashboard.js";
+import khachHangRouter from "./khachhang.js";
+import nhanVienRouter from "./nhanvien.js";
+import uploadRouter from "./upload.js";
+import phuKienRouter from "./phukien.js";
+import giayToRouter from "./giayto.js";
+import duLieuRouter from "./dulieu.js";
+import congViecRouter from "./congviec.js";
+import tinNhanRouter from "./tinnhan.js";
+import taiKhoanRouter from "./taikhoan.js";
+
+const router: IRouter = Router();
+
+const uploadDir = path.join(process.cwd(), "uploads");
+router.use("/uploads", express.static(uploadDir));
+
+router.use(healthRouter);
+router.use("/auth", authRouter);
+router.use("/xe", xeRouter);
+router.use("/donthue", donThueRouter);
+router.use("/hopdong", hopDongRouter);
+router.use("/hoadon", hoaDonRouter);
+router.use("/ticket", ticketRouter);
+router.use("/baotri", baoTriRouter);
+router.use("/khuyenmai", khuyenMaiRouter);
+router.use("/danhgia", danhGiaRouter);
+router.use("/giohang", gioHangRouter);
+router.use("/dashboard", dashboardRouter);
+router.use("/khachhang", khachHangRouter);
+router.use("/nhanvien", nhanVienRouter);
+router.use("/upload", uploadRouter);
+router.use("/phukien", phuKienRouter);
+router.use("/giayto", giayToRouter);
+router.use("/dulieu", duLieuRouter);
+router.use("/congviec", congViecRouter);
+router.use("/tinnhan", tinNhanRouter);
+router.use("/taikhoan", taiKhoanRouter);
+
+export default router;

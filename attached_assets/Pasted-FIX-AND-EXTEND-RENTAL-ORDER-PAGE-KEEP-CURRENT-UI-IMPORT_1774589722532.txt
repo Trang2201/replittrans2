@@ -1,0 +1,243 @@
+FIX AND EXTEND RENTAL ORDER PAGE (KEEP CURRENT UI)
+
+IMPORTANT:
+
+* DO NOT redesign UI
+* DO NOT remove existing layout
+* ONLY fix logic and add missing features
+
+=====================================
+
+1. FIX VEHICLE SELECTION (CRITICAL)
+   =====================================
+
+* Each vehicle card must be clickable
+* Use state:
+
+const [selectedVehicles, setSelectedVehicles] = useState([])
+
+---
+
+On click vehicle:
+
+IF vehicle already selected:
+→ remove from selectedVehicles
+
+ELSE:
+→ add to selectedVehicles
+
+---
+
+UI REQUIREMENTS:
+
+* Selected vehicle must have:
+
+  * highlight border
+  * check icon
+
+* Right panel must update:
+  "XE THUÊ (n)" → show number of selected vehicles
+
+* Show list of selected vehicles in summary panel
+
+=====================================
+2. ENABLE TIME SELECTION AFTER CHOOSING VEHICLE
+===============================================
+
+* Disable date picker if no vehicle selected
+
+Condition:
+selectedVehicles.length > 0 → enable
+selectedVehicles.length === 0 → disable
+
+=====================================
+3. FIX CUSTOMER INPUT (DROPDOWN + CREATE NEW)
+=============================================
+
+Replace manual input with:
+
+→ Dropdown select khách hàng có sẵn
+
+Display:
+ten_khach (so_dien_thoai)
+
+---
+
+Add option:
+"➕ Tạo khách mới"
+
+When selected:
+→ Show FULL form:
+
+* ten_khach
+* so_dien_thoai
+* email
+* dia_chi
+* gioi_tinh
+
+---
+
+On submit:
+→ Insert into DB
+→ Auto select that customer
+
+=====================================
+4. MULTIPLE VEHICLES → MULTIPLE DRIVERS (IMPORTANT)
+===================================================
+
+For EACH selected vehicle:
+
+→ Create 1 driver form
+
+---
+
+Example:
+
+If user selects 2 vehicles:
+→ show 2 driver sections:
+
+Driver 1 (for xe 1)
+Driver 2 (for xe 2)
+
+---
+
+Each driver form includes:
+
+* ho_ten
+* so_dien_thoai
+
+---
+
+ADD FILE UPLOAD SECTION:
+
+Each driver has:
+
+* CCCD mặt trước (optional)
+* CCCD mặt sau (optional)
+* Hộ chiếu (optional)
+* Bằng lái xe (optional)
+
+---
+
+IMPORTANT:
+
+✔ YES → hoàn toàn làm được upload file
+
+Implementation:
+
+* Use input type="file"
+* Accept image/*
+* Store file URL or path in DB
+
+=====================================
+5. DATE VALIDATION (ANTI OVERLAP)
+=================================
+
+After selecting vehicle(s):
+
+→ Check booking data from DB
+
+---
+
+Condition overlap:
+
+new_start < existing_end
+AND new_end > existing_start
+
+---
+
+IF overlap:
+→ block selection
+→ show error:
+"Xe đã được đặt trong khoảng thời gian này"
+
+---
+
+NOTE:
+
+* If multiple vehicles selected:
+  → ALL vehicles must be available
+
+=====================================
+6. PRICE CALCULATION
+====================
+
+* Calculate total:
+
+total = SUM(each vehicle price * duration)
+
+* Deposit:
+
+fixed = 1,000,000đ
+
+---
+
+Display in right panel:
+
+* danh sách xe
+* số ngày
+* tổng tiền
+* tiền cọc
+
+=====================================
+7. SAVE DATA TO DATABASE (FIX ERROR 500)
+========================================
+
+When click "Tạo đơn thuê":
+
+1. Insert into DonThue
+
+2. Insert into ChiTietDonThue (MULTIPLE rows):
+
+* id_don
+* id_xe
+* ngay_thue
+* ngay_tra
+* noi_nhan_xe
+* noi_tra_xe
+
+3. Insert driver info (linked per vehicle)
+
+---
+
+USE TRANSACTION:
+
+BEGIN
+INSERT DonThue
+INSERT ChiTietDonThue
+INSERT Driver
+COMMIT
+
+IF ERROR → ROLLBACK
+
+=====================================
+8. VALIDATION BEFORE SUBMIT
+===========================
+
+Must check:
+
+* customer selected
+* at least 1 vehicle
+* date selected
+* NO overlap
+* driver info filled
+
+---
+
+IF FAIL → block submit
+
+=====================================
+FINAL RESULT:
+=============
+
+✔ Giữ nguyên UI
+✔ Chọn được nhiều xe
+✔ Có nhiều người lái tương ứng
+✔ Upload giấy tờ (CCCD, passport, bằng lái)
+✔ Không bị đặt trùng
+✔ Không lỗi 500
+✔ Không phá layout nữa
+
+=====================================
+START FIX WITHOUT CHANGING UI
+=============================

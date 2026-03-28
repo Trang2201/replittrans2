@@ -1,0 +1,222 @@
+FIX AND REBUILD RENTAL ORDER CREATION FLOW (STRICT UX + LOGIC)
+
+=====================================
+
+1. CUSTOMER SELECTION (FIX UI + LOGIC)
+   =====================================
+
+REQUIREMENT:
+
+* Replace current input field with:
+
+→ Dropdown select for existing customers
+
+---
+
+Dropdown content:
+
+* Display: ten_khach (so_dien_thoai)
+* DO NOT require typing manually
+
+---
+
+ADD OPTION:
+
+"➕ Tạo khách mới"
+
+When selected:
+→ Show FULL customer form with ALL fields from table Khach:
+
+* ten_khach
+* so_dien_thoai
+* email
+* dia_chi
+* gioi_tinh
+* CCCD / passport (if exists)
+
+---
+
+On submit:
+→ Insert into table Khach
+→ Then auto select this customer
+
+=====================================
+2. SELECT VEHICLE FIRST (MANDATORY)
+===================================
+
+CHANGE FLOW:
+
+❌ Current (WRONG):
+
+* select date → select vehicle
+
+✅ Correct:
+
+1. Select vehicle(s) FIRST
+2. THEN select rental time
+
+---
+
+ALLOW MULTIPLE VEHICLES:
+
+* Use multi-select OR checkbox list
+* User can select multiple xe
+
+=====================================
+3. DATE PICKER WITH AVAILABILITY (CRITICAL)
+===========================================
+
+AFTER user selects vehicle(s):
+
+→ Load booking data for each vehicle
+
+---
+
+DISPLAY CALENDAR UI:
+
+* Show calendar (date + time)
+* Highlight booked ranges:
+
+→ booked time = RED (disabled)
+→ available = normal
+
+---
+
+DISABLE selection if overlaps:
+
+Condition:
+new_start < existing_end
+AND new_end > existing_start
+
+---
+
+IF overlap:
+→ cannot select that time range
+→ show message:
+"Xe đã được đặt trong thời gian này"
+
+---
+
+IF multiple vehicles selected:
+
+→ ALL selected vehicles must be available
+→ If 1 vehicle conflicts → block selection
+
+=====================================
+4. DRIVER INFORMATION (FIX COMPLETELY)
+======================================
+
+For EACH selected vehicle:
+
+→ create 1 driver form
+
+---
+
+Example:
+
+If user selects 3 vehicles:
+→ show 3 driver sections:
+
+Driver 1 (for xe A)
+Driver 2 (for xe B)
+Driver 3 (for xe C)
+
+---
+
+Each driver form includes:
+
+* ho_ten
+* so_dien_thoai
+* CCCD (front + back upload)
+* ho_chieu (optional)
+* bang_lai_xe (optional)
+
+---
+
+All files must be uploaded and saved
+
+=====================================
+5. ORDER CREATION LOGIC (FIX ERROR 500)
+=======================================
+
+When submit:
+
+1. Insert into DonThue
+2. Insert MULTIPLE rows into ChiTietDonThue:
+
+Each row:
+
+* id_don
+* id_xe
+* ngay_thue
+* ngay_tra
+* noi_nhan_xe
+* noi_tra_xe
+
+---
+
+3. Insert driver info linked to each xe
+
+---
+
+IMPORTANT:
+Use transaction:
+
+BEGIN
+INSERT DonThue
+INSERT ChiTietDonThue (multiple)
+INSERT Driver
+COMMIT
+
+If error:
+ROLLBACK
+
+=====================================
+6. PRICE CALCULATION (KEEP)
+===========================
+
+* Calculate total = sum(all xe * duration)
+* Deposit = fixed (1,000,000 per order OR per xe – choose consistent rule)
+
+=====================================
+7. UI SUMMARY PANEL (RIGHT SIDE)
+================================
+
+Show:
+
+* List selected vehicles
+* Rental time
+* Total days
+* Total price
+* Deposit
+
+=====================================
+8. VALIDATION BEFORE SUBMIT
+===========================
+
+Must check:
+
+* customer selected or created
+* at least 1 vehicle selected
+* time selected
+* NO overlap booking
+* driver info filled
+
+---
+
+If fail → block submit
+
+=====================================
+9. FINAL RESULT
+===============
+
+* No manual typing for customer ❌
+* Full customer data when creating new ✔
+* Multi-vehicle booking ✔
+* Calendar prevents overlap ✔
+* Driver per vehicle ✔
+* No more 500 error ✔
+
+=====================================
+START REFACTOR NOW
+==================

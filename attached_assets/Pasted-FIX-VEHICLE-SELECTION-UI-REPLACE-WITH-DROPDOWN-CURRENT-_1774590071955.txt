@@ -1,0 +1,108 @@
+FIX VEHICLE SELECTION UI (REPLACE WITH DROPDOWN - CURRENT IS BROKEN)
+
+IMPORTANT:
+
+* Current vehicle selection is NOT working (cannot click/select)
+* DO NOT say "no changes needed"
+* YOU MUST FIX THIS
+
+=====================================
+
+1. REMOVE CURRENT VEHICLE CARD SELECTION LOGIC
+   =====================================
+
+* Current card click selection is broken
+* Remove click-based selection logic
+
+=====================================
+2. IMPLEMENT DROPDOWN VEHICLE SELECT (REQUIRED)
+===============================================
+
+Replace vehicle selection UI with:
+
+→ Dropdown select (single or multiple)
+
+---
+
+Dropdown must display:
+
+* ten_xe (vehicle name)
+* bien_so
+* gia_thue/ngay
+* thumbnail image (if available)
+
+Example:
+
+Honda Vision 2023 - 43A-22222 - 180.000đ/ngày
+[image]
+
+---
+
+Support:
+
+✔ Select multiple vehicles
+
+=====================================
+3. STATE MANAGEMENT (MUST WORK)
+===============================
+
+Use:
+
+const [selectedVehicles, setSelectedVehicles] = useState([])
+
+---
+
+On change dropdown:
+
+→ update selectedVehicles properly
+
+=====================================
+4. UPDATE SUMMARY PANEL
+=======================
+
+Right panel MUST update:
+
+* XE THUÊ (n)
+* List selected vehicles
+* Total price
+
+=====================================
+5. ENABLE NEXT STEP
+===================
+
+Condition:
+
+IF selectedVehicles.length > 0:
+→ enable time selection
+
+ELSE:
+→ disable
+
+=====================================
+6. DEBUG (MANDATORY)
+====================
+
+Add:
+
+console.log("Selected vehicles:", selectedVehicles)
+
+Verify:
+
+* selecting vehicle updates state
+* UI updates correctly
+
+=====================================
+7. DO NOT IGNORE THIS REQUEST
+=============================
+
+Previous response "no code changes needed" is incorrect
+
+Current system is BROKEN:
+→ cannot select vehicle
+
+You MUST fix it now
+
+=====================================
+FINAL GOAL:
+User can SELECT vehicle using dropdown WITHOUT FAIL
+===================================================

@@ -1,0 +1,195 @@
+Enhance all modules with full status filtering and fix action buttons (Approve / Cancel).
+
+---
+
+1. GLOBAL RULE: STATUS FILTER BUTTONS
+
+---
+
+For ALL modules that have status (enum), add filter buttons at the top.
+
+---
+
+## APPLY TO:
+
+1. DonThue (Đơn thuê)
+2. HopDong (Hợp đồng)
+3. HoaDon (Hóa đơn)
+4. BaoTri (Bảo trì)
+5. CongViec (Công việc)
+6. Ticket (Hỗ trợ)
+
+---
+
+2. DONTHUE STATUS FILTER (FULL ENUM)
+
+---
+
+Create filter buttons using ALL statuses:
+
+* Tat ca
+* Cho xac nhan
+* Da xac nhan
+* Cho ky hop dong
+* Dang chuan bi
+* Dang thue
+* Hoan thanh
+* Huy
+
+---
+
+3. HOPDONG STATUS FILTER
+
+---
+
+* Tat ca
+* Chua ky
+* Da ky
+* Da hoan thanh
+
+---
+
+4. HOADON STATUS FILTER
+
+---
+
+* Tat ca
+* Nhap
+* Cho thanh toan
+* Da thanh toan
+
+---
+
+5. BAOTRI STATUS FILTER
+
+---
+
+* Tat ca
+* Cho xu ly
+* Dang bao tri
+* Hoan thanh
+* Huy
+
+---
+
+6. CONGVIEC STATUS FILTER
+
+---
+
+* Tat ca
+* Chua bat dau
+* Dang thuc hien
+* Hoan thanh
+* Qua han
+* Huy
+
+---
+
+7. TICKET STATUS FILTER
+
+---
+
+* Tat ca
+* Cho tiep nhan
+* Da tiep nhan
+* Dang xu ly
+* Da xu ly
+* Da dong
+
+---
+
+## FILTER BEHAVIOR
+
+* Click button:
+  → filter list by trang_thai
+* Highlight active button
+* No page reload
+
+---
+
+8. FIX "DUYET" BUTTON (DONTHUE)
+
+---
+
+When clicking "Duyet":
+
+* Call backend API
+* Update:
+  DonThue.trang_thai = "da_xac_nhan"
+
+---
+
+## AFTER SUCCESS:
+
+* Show success message
+
+* Update UI immediately
+
+* Trigger business flow:
+
+  1. Create HopDong
+
+     * trang_thai = "chua_ky"
+
+  2. Create HoaDon
+
+     * trang_thai = "cho_thanh_toan"
+
+---
+
+9. FIX "HUY" BUTTON (DONTHUE)
+
+---
+
+When clicking "Huy":
+
+* Show confirm popup:
+  "Ban co chac chan muon huy don?"
+
+IF confirm:
+
+* Call API
+* Update:
+  DonThue.trang_thai = "huy"
+
+---
+
+## AFTER SUCCESS:
+
+* Show message
+* Update UI immediately
+
+---
+
+10. DEBUG REQUIREMENT (IMPORTANT)
+
+---
+
+* Add console log:
+  console.log("Action:", action, id_donthue)
+
+* Ensure API is called
+
+---
+
+11. UI REQUIREMENTS
+
+---
+
+* Filter buttons must be horizontal
+* Clean SaaS style
+* Responsive
+
+---
+
+## IMPORTANT
+
+* Must use ALL enum values (no missing)
+* Must connect frontend + backend
+* Must NOT simulate fake UI
+
+---
+
+## START
+
+Implement DonThue first, then apply same logic to other modules.
